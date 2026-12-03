@@ -1,1 +1,84 @@
 @import "tailwindcss";
+
+/* Strip mode is the default. */
+@theme {
+  /* Colours */
+  --color-bg: #1a0b2e;
+  --color-surface: #2a1048;
+  --color-sunk: #12071f;
+  --color-line: #3a1862;
+  --color-ink: #fff4e8;
+  --color-ink-muted: #c4b0e0;
+  --color-primary: #ff2e88;
+  --color-on-primary: #1a0b2e;
+  --color-link: #22e4ff;
+  --color-price: #ffd84d;
+  --color-sale: #ffd84d;
+  --color-on-sale: #7a0040;
+  --color-ok: #3cf2a0;
+  --color-err: #ff5a6e;
+  --color-glow: #ff2e8888;
+
+  /*Effect style "Glow/Primary" */
+  --shadow-glow: 0 0 16px var(--color-glow);
+
+  /* Font roles. The families come from next/font in app/layout.tsx. */
+  --font-brand: var(--font-monoton);
+  --font-heading: var(--font-righteous);
+  --font-body: var(--font-outfit);
+
+  /* Type scale from the Figma text styles. Tailwind's default sizes are removed,
+     so only these exist. Label is for buttons and labels, card for prices. */
+  --text-*: initial;
+  --text-display: 4.5rem;
+  --text-display--line-height: 1;
+  --text-h1: 2.125rem;
+  --text-h1--line-height: 1.05;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.05;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.05;
+  --text-logo: 1.375rem;
+  --text-logo--line-height: 1.2;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-card: 0.9375rem;
+  --text-card--line-height: 1.2;
+}
+
+@layer base {
+  /* Boring Office mode overrides the same tokens. */
+  [data-mode="office"] {
+    --color-bg: #ffffff;
+    --color-surface: #f5f6f8;
+    --color-sunk: #ffffff;
+    --color-line: #d9dde3;
+    --color-ink: #111418;
+    --color-ink-muted: #5c6470;
+    --color-primary: #111418;
+    --color-on-primary: #ffffff;
+    --color-link: #1d4ed8;
+    --color-price: #111418;
+    --color-sale: #b91c1c;
+    --color-on-sale: #ffffff;
+    --color-ok: #15803d;
+    --color-err: #b91c1c;
+    --color-glow: #ff2e8800;
+
+    --font-brand: var(--font-inter);
+    --font-heading: var(--font-inter);
+    --font-body: var(--font-inter);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+}
