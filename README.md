@@ -47,3 +47,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - [Style guide](https://www.figma.com/design/2YBbOIxb2jyVxT3TTXfjk4)
 - [Sitemap and user flow](https://www.figma.com/board/QwLitAgsE3jmRPD3t0uSw9)
+
+## 📚 Documentation
+
+- [Sources](documentation/Sources.md)
+- [Function reference](documentation/Function%20reference.md)
