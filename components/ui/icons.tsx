@@ -1,0 +1,69 @@
+import type { SVGProps } from "react";
+
+type IconProps = SVGProps<SVGSVGElement>;
+
+// Shared frame for every icon: 24px grid, stroke 2, colour from currentColor.
+// Icons are decorative. The button or link around them carries the accessible name.
+function Icon({ children, ...props }: IconProps) {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function CartIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 4h2l2.5 11h11L21 7H6.5" />
+      <circle cx="9" cy="19.5" r="1.5" />
+      <circle cx="17" cy="19.5" r="1.5" />
+    </Icon>
+  );
+}
+
+export function MenuIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Icon>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </Icon>
+  );
+}
+
+export function ComputerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      <path d="M8 21h8M12 17v4" />
+    </Icon>
+  );
+}
+
+export function FlamingoIcon(props: IconProps) {
+  return (
+    <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="8" cy="4" r="1.8" />
+      <path d="M6.3 4.7Q5.4 5.6 5.7 7.3" />
+      <path d="M9.6 4.9c2 1.7 1.4 3.7-.1 5.1s-1.1 3.4 1.1 3.6" />
+      <path d="M10.6 13.6c.6-3 4.4-4 7.4-3.1l3-1c-.5 3.5-3.5 6-7 6-1.4 0-2.7-.7-3.4-1.9Z" />
+      <path d="M15 15.5V22M15 18.5l2.5-1.5v2.5" />
+    </Icon>
+  );
+}
