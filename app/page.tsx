@@ -5,11 +5,11 @@ export default async function Home() {
   const products = await getProducts();
 
   return (
-    <main>
+    <div className="page-container">
       <h1>Flamingo Strip</h1>
       <p>
         {products.length} products. First: {products[0]?.title}
       </p>
-    </main>
+    </div>
   );
 }

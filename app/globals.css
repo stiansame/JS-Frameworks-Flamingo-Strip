@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* office: variant, e.g. office:hidden. Matches the html element in Office mode and everything inside it. */
+@custom-variant office (&:where([data-mode="office"], [data-mode="office"] *));
+
+/* Shared look for header icon buttons. Transparent until hover, 42px hit area. */
+@utility icon-button {
+  @apply inline-flex size-10.5 items-center justify-center rounded-lg border border-transparent text-link hover:border-line hover:bg-surface;
+}
+
+/* Shared content width for header, main and footer. Backgrounds stay full width. */
+@utility page-container {
+  @apply mx-auto w-full max-w-7xl px-4 md:px-6;
+}
+
 /* Strip mode is the default. */
 @theme {
   /* Colours */
@@ -40,6 +53,8 @@
   --text-h3--line-height: 1.05;
   --text-logo: 1.375rem;
   --text-logo--line-height: 1.2;
+  --text-logo-sm: 1.125rem;
+  --text-logo-sm--line-height: 1.2;
   --text-body: 1rem;
   --text-body--line-height: 1.5;
   --text-small: 0.875rem;
@@ -80,5 +95,11 @@
     font-family: var(--font-body);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+  }
+  /* One focus ring for everything focusable. Uses the link token, so Office gets blue. */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: var(--radius-lg);
   }
 }

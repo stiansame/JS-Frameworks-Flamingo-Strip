@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Monoton, Outfit, Righteous } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/features/theme/ThemeProvider";
+import { Header } from "@/components/ui/Header";
+import { Footer } from "@/components/ui/Footer";
 
 // Strip mode fonts
 const monoton = Monoton({
@@ -41,7 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${monoton.variable} ${righteous.variable} ${outfit.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
