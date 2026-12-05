@@ -11,12 +11,16 @@ RootLayout              html and body for every page, fonts, page title and desc
     │   ├── MobileMenu  hamburger button and drop-down menu below 768px
     │   ├── ModeToggle  switches between Strip and Office mode
     │   └── icons       CartIcon, MenuIcon, CloseIcon, ComputerIcon, FlamingoIcon (via Icon)
-    ├── Home            "/": temporary API check until the product grid is built
-    │   └── getProducts ── request ── ApiError
+    ├── Home            "/": heading, product count and the product grid (refreshed every hour)
+    │   ├── getProducts ── request ── ApiError
+    │   └── ProductGrid
+    │       └── ProductCard ── DiscountBadge, Rating, formatPrice, getDiscountPercent
+    ├── Loading         "/" while loading: ProductGridSkeleton
+    ├── ErrorPage       any page that throws: ErrorMessage ── AlertIcon
     └── Footer          copyright and course line on every page
 ```
 
-`app/globals.css` holds the design tokens: colours, glow, font roles and the type scale for Strip mode, with Office mode overrides under `[data-mode="office"]`. It also holds the `office:` variant, the shared `icon-button` and `page-container` utilities and one focus ring for everything focusable (`:focus-visible`). `lib/types.ts` holds the API types (`Product`, `Review`, `ProductImage`, `PaginationMeta`, `ApiResponse`, `ApiErrorResponse`). `lib/price.ts` holds the price helpers, tested in `tests/lib/price.test.ts`. The feature folders `cart`, `contact`, `products` and `search` are empty so far.
+`app/globals.css` holds the design tokens: colours, glow, font roles and the type scale for Strip mode, with Office mode overrides under `[data-mode="office"]`. It also holds the `office:` variant, the shared `icon-button` and `page-container` utilities and one focus ring for everything focusable (`:focus-visible`). `lib/types.ts` holds the API types (`Product`, `Review`, `ProductImage`, `PaginationMeta`, `ApiResponse`, `ApiErrorResponse`). `lib/price.ts` holds the price helpers, tested in `tests/lib/price.test.ts`. `next.config.ts` allows product images from `static.noroff.dev`. The feature folders `cart`, `contact` and `search` are empty so far.
 
 ## Functions
 
@@ -24,17 +28,25 @@ RootLayout              html and body for every page, fonts, page title and desc
 | Function | File | What it does | Uses | Used by |
 | --- | --- | --- | --- | --- |
 | `RootLayout` | `app/layout.tsx` | Wraps every page in `<html lang="en">` (with `suppressHydrationWarning`, because next-themes sets `data-mode` before React hydrates) and `<body>` with `ThemeProvider`, `Header`, a shared `<main>` that fills the height between them, and `Footer`, loads Monoton, Righteous, Outfit and Inter (not preloaded) as CSS variables for the font roles and sets the site title and description (`metadata`). | `globals.css`, `ThemeProvider`, `Header`, `Footer` | Next.js (root of the app) |
-| `Home` | `app/page.tsx` | The home page on `/`. Temporary: fetches all products and shows the count and the first title, to check the API client against the real API. Uses `page-container` for the content width. Replaced by the product grid in #9. | `getProducts` | Next.js (route `/`) |
+| `Home` | `app/page.tsx` | The home page on `/`. Fetches all products and shows the heading "Hot right now", the product count and the grid. Built once and refreshed at most every hour (`revalidate = 3600`, ISR). If the fetch fails, the error is thrown on to `ErrorPage`, so a failed refresh keeps the last good page. | `getProducts`, `ProductGrid` | Next.js (route `/`) |
+| `Loading` | `app/loading.tsx` | Shown by Next.js while the home page loads: the same heading and `ProductGridSkeleton`. | `ProductGridSkeleton` | Next.js (loading UI for `/`) |
+| `ErrorPage` | `app/error.tsx` | Client component (React error boundary) shown when a page throws, for example when the API is down. Shows `ErrorMessage`. Expanded in #18. | `ErrorMessage` | Next.js (error UI for every page) |
+| `ProductGrid` | `features/products/ProductGrid.tsx` | List of `ProductCard`s in a grid: 2 columns on mobile, 3 from 640px and 4 from 1024px. The first four images load at once, because they are the largest content on the first view. | `ProductCard` | `Home` (later Deals) |
+| `ProductGridSkeleton` | `features/products/ProductGrid.tsx` | Eight pulsing placeholder cards with the same grid as `ProductGrid`. Hidden from screen readers; a status text says "Loading products…" instead. The pulse stops for users who prefer reduced motion. | – | `Loading` |
+| `ProductCard` | `features/products/ProductCard.tsx` | One product as a link to `/product/<id>`: image (`next/image`), title, price, struck-through original price and sale sticker when discounted, and rating. | `DiscountBadge`, `Rating`, `formatPrice`, `getDiscountPercent`, `next/image`, `next/link` | `ProductGrid` |
+| `DiscountBadge` | `components/ui/DiscountBadge.tsx` | Star-shaped sale sticker with the discount in percent, for example "−15%". The star is a CSS `clip-path` from the Figma sticker. | – | `ProductCard` (later the product page) |
+| `Rating` | `components/ui/Rating.tsx` | Stars rounded to the nearest whole star plus the exact rating, or "No ratings yet" for 0. Screen readers hear "Rated 4.6 out of 5". | – | `ProductCard` (later the product page) |
+| `ErrorMessage` | `components/ui/ErrorMessage.tsx` | Red-bordered error box with an alert icon. `role="alert"` makes screen readers announce it at once. | `AlertIcon` | `ErrorPage` |
 | `ThemeProvider` | `features/theme/ThemeProvider.tsx` | Client component that wraps next-themes with the project settings: sets `data-mode` on `<html>`, allows only `strip` and `office`, starts in Strip and ignores the operating system setting. Remembers the choice in `localStorage` (`theme`) and sets the mode before the page is shown, so it never flashes the wrong mode. | next-themes | `RootLayout` |
 | `Header` | `components/ui/Header.tsx` | Server component on every page. Full-width bar with pink bottom line and glow; the content inside keeps the page width. Holds the logo (flamingo emoji on desktop only), the main menu (Shop, Deals on `/?deals=1`, Contact) from desktop width, the mode toggle and the cart link. Owns the list of menu links. | `MobileMenu`, `ModeToggle`, `CartIcon`, `next/link` | `RootLayout` |
 | `MobileMenu` | `components/ui/MobileMenu.tsx` | Client component, mobile only. Hamburger button that opens and closes a menu panel under the header (`aria-expanded`, `aria-controls`); the icon switches to a close icon while open. Closes when a link is clicked. | `MenuIcon`, `CloseIcon`, `next/link` | `Header` |
 | `ModeToggle` | `features/theme/ModeToggle.tsx` | Client component. One button that switches between Strip and Office mode. Shows the computer in Strip and the flamingo in Office; CSS (`office:`) picks the icon and the screen reader label, so server and browser render the same HTML. | `useTheme` (next-themes), `ComputerIcon`, `FlamingoIcon` | `Header` |
 | `Footer` | `components/ui/Footer.tsx` | Server component on every page. Full-width top line with the copyright year, name and course inside the page width. | – | `RootLayout` |
 | `Icon` | `components/ui/icons.tsx` | Private. Shared 24px SVG frame for every icon: stroke 2 in the current text colour, hidden from screen readers because the surrounding button or link carries the name. | – | the icon components |
-| `CartIcon`, `MenuIcon`, `CloseIcon`, `ComputerIcon`, `FlamingoIcon` | `components/ui/icons.tsx` | The icons from the Figma style guide. Each accepts normal SVG props, such as `className`. | `Icon` | `Header`, `MobileMenu`, `ModeToggle` |
+| `CartIcon`, `MenuIcon`, `CloseIcon`, `ComputerIcon`, `FlamingoIcon`, `AlertIcon` | `components/ui/icons.tsx` | The icons from the Figma style guide. Each accepts normal SVG props, such as `className`. | `Icon` | `Header`, `MobileMenu`, `ModeToggle`, `ErrorMessage` |
 | `request` | `lib/api.ts` | Private, generic fetch for every API call. Throws `ApiError` with status 0 when the network fails, and with the API's own message and status when the response is not OK. Otherwise returns the JSON body as the given type. | `ApiError`, `ApiErrorResponse` | `getProducts`, `getProduct` |
 | `ApiError` | `lib/api.ts` | Error class with a `status`, so pages can tell "not found" (404) from other failures. | – | `request` |
 | `getProducts` | `lib/api.ts` | Fetches all products (`GET /online-shop`) and returns the `data` list. | `request`, `ProductsResponse` | `Home` |
 | `getProduct` | `lib/api.ts` | Fetches one product by id (`GET /online-shop/<id>`) and returns it. Throws `ApiError` with status 404 if it does not exist. | `request`, `ProductResponse` | – (product page in #12) |
-| `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | – (cards, product page and cart) |
-| `getDiscountPercent` | `lib/price.ts` | Whole-number discount in percent from `price` and `discountedPrice`; 0 when not on sale or the price is invalid. | – | – (discount badge and Deals filter) |
+| `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | `ProductCard` (later the product page and cart) |
+| `getDiscountPercent` | `lib/price.ts` | Whole-number discount in percent from `price` and `discountedPrice`; 0 when not on sale or the price is invalid. | – | `ProductCard` (later the Deals filter) |
