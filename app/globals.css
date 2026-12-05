@@ -35,6 +35,9 @@
   /*Effect style "Glow/Primary" */
   --shadow-glow: 0 0 16px var(--color-glow);
 
+  /* Card hover: pink glow plus drop shadow in Strip. */
+  --shadow-lift: 0 0 18px var(--color-glow), 0 10px 24px rgb(0 0 0 / 0.5);
+
   /* Font roles. The families come from next/font in app/layout.tsx. */
   --font-brand: var(--font-monoton);
   --font-heading: var(--font-righteous);
@@ -83,6 +86,7 @@
     --color-ok: #15803d;
     --color-err: #b91c1c;
     --color-glow: #ff2e8800;
+    --shadow-lift: 0 10px 24px rgb(17 20 24 / 0.2);
 
     --font-brand: var(--font-inter);
     --font-heading: var(--font-inter);
