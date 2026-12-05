@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PosterImage } from "@/features/products/PosterImage";
 import Link from "next/link";
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
 import { Rating } from "@/components/ui/Rating";
@@ -21,7 +21,7 @@ export function ProductCard({
       href={`/product/${id}`}
       className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-150 ease-out hover:border-link hover:shadow-lift motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-103"
     >
-      <Image
+      <PosterImage
         loading={eager ? "eager" : "lazy"}
         src={image.url}
         alt={image.alt || title}
