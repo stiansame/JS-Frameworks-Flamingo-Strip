@@ -15,7 +15,10 @@ export function Header() {
       <div className="page-container flex h-16 items-center gap-2 md:h-17 md:gap-6">
         <MobileMenu links={NAV_LINKS} />
 
-        <Link href="/" className="font-brand text-logo-sm md:text-logo">
+        <Link
+          href="/"
+          className="font-brand text-logo-sm md:text-logo lg:text-h1"
+        >
           <span aria-hidden="true" className="mr-1 hidden md:inline">
             🦩
           </span>
