@@ -13,6 +13,17 @@
   @apply mx-auto w-full max-w-7xl px-4 md:px-6;
 }
 
+/* Product images in Strip: stronger colours, plus the painted poster from PosterImage when ready. */
+@utility poster-image {
+  filter: saturate(1.4) contrast(1.18) brightness(1.04);
+  content: var(--poster, normal);
+
+  @variant office {
+    filter: none;
+    content: normal;
+  }
+}
+
 /* Strip mode is the default. */
 @theme {
   /* Colours */
