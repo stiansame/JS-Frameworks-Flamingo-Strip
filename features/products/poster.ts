@@ -18,8 +18,8 @@ uniform sampler2D uImage;
 uniform vec2 uPixel;
 varying vec2 vUV;
  
-const int RADIUS = 4;
-const float OUTLINE = 0.8;
+const int RADIUS = 3;
+const float OUTLINE = 0.5;
  
 vec3 sampleAt(vec2 offset) {
   return texture2D(uImage, vUV + offset * uPixel).rgb;

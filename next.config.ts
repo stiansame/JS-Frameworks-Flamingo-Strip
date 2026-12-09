@@ -10,9 +10,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Product images come from the Noroff API's image host.
+  // Product images come from Unsplash (plus. and images.) via the Noroff API.
+  // Object form, because the URL form also requires an empty query string.
   images: {
-    remotePatterns: [new URL("https://static.noroff.dev/**")],
+    remotePatterns: [{ protocol: "https", hostname: "*.unsplash.com" }],
   },
 };
 
