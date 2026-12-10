@@ -5,11 +5,13 @@ const STAR =
 // Sale sticker with the discount in percent.
 export function DiscountBadge({ percent }: { percent: number }) {
   return (
-    <span
-      className="flex size-13.5 -rotate-15 items-center justify-center bg-sale text-label font-bold text-on-sale"
-      style={{ clipPath: STAR }}
-    >
-      −{percent}%<span className="sr-only"> off</span>
+    <span className="block drop-shadow-sticker">
+      <span
+        className="flex size-13.5 -rotate-15 items-center justify-center bg-sale text-label font-bold text-on-sale"
+        style={{ clipPath: STAR }}
+      >
+        −{percent}%<span className="sr-only"> off</span>
+      </span>
     </span>
   );
 }

@@ -49,6 +49,15 @@
   /* Card hover: pink glow plus drop shadow in Strip. */
   --shadow-lift: 0 0 18px var(--color-glow), 0 10px 24px rgb(0 0 0 / 0.5);
 
+  /* Sale sticker. Same in both modes; strong enough to lift it off light photos. */
+  --drop-shadow-sticker: 0 3px 4px rgb(0 0 0 / 0.45);
+
+  /* Midnight Markdown banner. Not overridden in Office: deals keep their colour. */
+  --color-deal-start: #ff2e88;
+  --color-deal-mid: #ff8a3d;
+  --color-deal-end: #ffd84d;
+  --color-on-deal: #1a0b2e;
+
   /* Font roles. The families come from next/font in app/layout.tsx. */
   --font-brand: var(--font-monoton);
   --font-heading: var(--font-righteous);
@@ -102,6 +111,11 @@
     --font-brand: var(--font-inter);
     --font-heading: var(--font-inter);
     --font-body: var(--font-inter);
+  }
+
+  /* Always reserve room for the scrollbar, so short pages do not shift sideways. */
+  html {
+    scrollbar-gutter: stable;
   }
 
   body {
