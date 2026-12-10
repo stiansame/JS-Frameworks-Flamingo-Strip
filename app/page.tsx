@@ -1,19 +1,43 @@
+import Link from "next/link";
 import { ProductGrid } from "@/features/products/ProductGrid";
 import { getProducts } from "@/lib/api";
+import { getDiscountPercent } from "@/lib/price";
 
-// Products rarely change, so the page is built once and refreshed at most every hour (ISR).
-export const revalidate = 3600;
+type HomeProps = {
+  searchParams: Promise<{ deals?: string | string[] }>;
+};
 
-export default async function Home() {
-  const products = await getProducts();
+// "/" shows every product. "/?deals=1" (Deals in the menu) shows only discounted ones.
+export default async function Home({ searchParams }: HomeProps) {
+  const [{ deals }, products] = await Promise.all([
+    searchParams,
+    getProducts(),
+  ]);
+  const showDeals = deals === "1";
+  const shown = showDeals
+    ? products.filter(
+        (product) =>
+          getDiscountPercent(product.price, product.discountedPrice) > 0,
+      )
+    : products;
 
   return (
     <div className="page-container py-6">
-      <div className="mb-4 flex items-baseline justify-between">
-        <h1 className="font-heading text-h3">Hot right now</h1>
-        <p className="text-small text-ink-muted">{products.length} products</p>
+      <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+        <h1 className="font-heading text-h3">
+          {showDeals ? "Midnight Markdown deals" : "Hot right now"}
+        </h1>
+        <p className="text-small text-ink-muted">{shown.length} products</p>
+        {showDeals && (
+          <Link
+            href="/"
+            className="ml-auto inline-flex min-h-10 items-center rounded-lg border-2 border-link px-4 text-label font-bold text-link hover:bg-surface"
+          >
+            Show all
+          </Link>
+        )}
       </div>
-      <ProductGrid products={products} />
+      <ProductGrid products={shown} />
     </div>
   );
 }

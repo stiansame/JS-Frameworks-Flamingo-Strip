@@ -24,7 +24,10 @@ async function request<T>(path: string): Promise<T> {
   let response: Response;
 
   try {
-    response = await fetch(`${API_BASE_URL}${path}`);
+    // Cached for an hour per URL, so the API is called at most once an hour.
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      next: { revalidate: 3600 },
+    });
   } catch {
     // fetch only throws when the network fails, not on 4xx or 5xx.
     throw new ApiError(
