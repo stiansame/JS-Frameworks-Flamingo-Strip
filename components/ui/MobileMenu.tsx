@@ -1,13 +1,8 @@
 "use client";
 
-import Link from "next/dist/client/link";
 import { useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
-
-type NavLink = {
-  href: string;
-  label: string;
-};
+import { NavLinks, type NavLink } from "@/components/ui/NavLinks";
 
 // Hamburger button and drop-down panel, mobile only. The panel sits under the header.
 export function MobileMenu({ links }: { links: readonly NavLink[] }) {
@@ -31,22 +26,12 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
           aria-label="Main"
           className="absolute inset-x-0 top-full border-b-2 border-primary bg-surface px-4"
         >
-          <ul>
-            {links.map((link) => (
-              <li
-                key={link.href}
-                className="border-b border-line last:border-b-0"
-              >
-                <Link
-                  href={link.href}
-                  className="block py-3"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks
+            links={links}
+            className="divide-y divide-line"
+            linkClassName="block py-3"
+            onNavigate={() => setOpen(false)}
+          />
         </nav>
       )}
     </div>

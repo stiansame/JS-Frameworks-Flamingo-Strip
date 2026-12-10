@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CartIcon } from "@/components/ui/icons";
 import { MobileMenu } from "@/components/ui/MobileMenu";
+import { NavLinks } from "@/components/ui/NavLinks";
 import { ModeToggle } from "@/features/theme/ModeToggle";
 
 const NAV_LINKS = [
@@ -27,18 +28,11 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-4">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-small text-ink-muted hover:text-link"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks
+            links={NAV_LINKS}
+            className="flex gap-4"
+            linkClassName="text-small text-ink-muted hover:text-link"
+          />
         </nav>
 
         <div className="ml-auto flex items-center gap-2">

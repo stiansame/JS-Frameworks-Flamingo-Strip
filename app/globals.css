@@ -113,6 +113,11 @@
     --font-body: var(--font-inter);
   }
 
+  /* Always reserve room for the scrollbar, so short pages do not shift sideways. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-ink);
