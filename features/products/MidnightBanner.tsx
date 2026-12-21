@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 // Sale banner at the top of the home page. Same colours in Strip and Office.
+// <aside>, because it is a promotion beside the page content, not part of it.
 export function MidnightBanner() {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-linear-100 from-deal-start via-deal-mid via-60% to-deal-end p-5 text-on-deal">
+    <aside className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-linear-100 from-deal-start via-deal-mid via-60% to-deal-end p-5 text-on-deal">
       <div>
         <p className="font-heading text-h2">Midnight Markdown</p>
         <p className="font-bold">Prices so low they should be investigated.</p>
@@ -14,6 +15,6 @@ export function MidnightBanner() {
       >
         Shop the deals
       </Link>
-    </div>
+    </aside>
   );
 }

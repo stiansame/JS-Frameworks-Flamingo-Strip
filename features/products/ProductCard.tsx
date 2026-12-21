@@ -6,6 +6,7 @@ import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
 // One product in the grid. The whole card links to the product page.
+// The image has an empty alt: the title already names the link, so screen readers would hear it twice.
 export function ProductCard({
   product,
   eager = false,
@@ -24,7 +25,7 @@ export function ProductCard({
       <PosterImage
         loading={eager ? "eager" : "lazy"}
         src={image.url}
-        alt={image.alt || title}
+        alt=""
         width={400}
         height={400}
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
@@ -32,9 +33,9 @@ export function ProductCard({
       />
 
       <div className="flex flex-col gap-1 px-3 pt-2.5 pb-3">
-        <h3 title={title} className="truncate text-body font-bold">
+        <h2 title={title} className="truncate text-body font-bold">
           {title}
-        </h3>
+        </h2>
         <p className="flex items-baseline gap-2">
           <span className="text-card font-bold text-price">
             {formatPrice(discountedPrice)}

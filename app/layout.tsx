@@ -43,9 +43,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${monoton.variable} ${righteous.variable} ${outfit.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {/* Hidden until focused with Tab: lets keyboard users jump past the header. */}
+        <a
+          href="#main"
+          className="sr-only rounded-lg bg-surface px-4 py-2 text-label font-bold text-link focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main" className="flex-1">
+            {children}
+          </main>
           <Footer />
         </ThemeProvider>
       </body>

@@ -3,6 +3,7 @@ import { ProductGrid } from "@/features/products/ProductGrid";
 import { getProducts } from "@/lib/api";
 import { getDiscountPercent } from "@/lib/price";
 import { MidnightBanner } from "@/features/products/MidnightBanner";
+import { HomeHeading } from "@/features/products/HomeHeading";
 
 type HomeProps = {
   searchParams: Promise<{ deals?: string | string[] }>;
@@ -26,9 +27,7 @@ export default async function Home({ searchParams }: HomeProps) {
     <div className="page-container py-6">
       {!showDeals && <MidnightBanner />}
       <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-        <h1 className="font-heading text-h3">
-          {showDeals ? "Midnight Markdown deals" : "Hot right now"}
-        </h1>
+        <HomeHeading showDeals={showDeals} />
         <p className="text-small text-ink-muted">{shown.length} products</p>
         {showDeals && (
           <Link
