@@ -27,5 +27,6 @@ Sources and assets used in the Flamingo Strip project, with their overall purpos
 | Vitest | [Documentation](https://vitest.dev/guide/) | Automated tests. |
 | ESLint | [Documentation](https://eslint.org/docs/latest/) | Code quality checks. |
 | Prettier | [Documentation](https://prettier.io/docs/) · [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier) · [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | Code formatting and Tailwind class sorting. |
+| Twemoji | [Flamingo 1f9a9](https://github.com/jdecked/twemoji/blob/main/assets/svg/1f9a9.svg) · Copyright Twitter, Inc. and other contributors · [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Favicon, Apple touch icon and the flamingo in the logo. The icon sizes and the background on the Apple icon were added for this project. |
 | Simple Icons | [Icons](https://simpleicons.org/) · CC0 | Logos in the README stack badges. |
 | Shields.io | [Badges](https://shields.io/) | Stack badges in the README. |

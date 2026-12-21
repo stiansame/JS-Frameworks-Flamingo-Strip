@@ -4,6 +4,8 @@ Online shop for the Noroff JavaScript Frameworks course assignment, built with N
 
 Flamingo Strip is a neon-lit parody shop inspired by 1980s Miami, with a bright Strip mode and a calmer Office mode.
 
+Link to live site: [Flamingo Strip](https://flamingo-strip-js-frameworks.netlify.app/)
+
 ## 🛠️ Stack
 
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)

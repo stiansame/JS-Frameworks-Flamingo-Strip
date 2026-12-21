@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import flamingo from "@/app/icon.svg";
 import { CartIcon } from "@/components/ui/icons";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { NavLinks } from "@/components/ui/NavLinks";
@@ -20,9 +22,11 @@ export function Header() {
           href="/"
           className="font-brand text-logo-sm md:text-logo lg:text-h1"
         >
-          <span aria-hidden="true" className="mr-1 hidden md:inline">
-            🦩
-          </span>
+          <Image
+            src={flamingo}
+            alt=""
+            className="mr-1 hidden size-[1em] align-[-0.1em] md:inline-block"
+          />
           <span className="text-primary">Flamingo</span>
           <span className="text-link">Strip</span>
         </Link>
