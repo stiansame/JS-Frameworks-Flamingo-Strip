@@ -1,37 +1,43 @@
 import Link from "next/link";
 import { ProductGrid } from "@/features/products/ProductGrid";
 import { getProducts } from "@/lib/api";
-import { getDiscountPercent } from "@/lib/price";
 import { MidnightBanner } from "@/features/products/MidnightBanner";
 import { HomeHeading } from "@/features/products/HomeHeading";
+import {
+  filterProducts,
+  listHref,
+  parseListOptions,
+  sortProducts,
+  type SearchParams,
+} from "@/features/products/listOptions";
+import { ProductToolbar } from "@/features/products/ProductToolbar";
+import { ProductSearch } from "@/features/search/ProductSearch";
 
 type HomeProps = {
-  searchParams: Promise<{ deals?: string | string[] }>;
+  searchParams: Promise<SearchParams>;
 };
 
-// "/" shows every product. "/?deals=1" (Deals in the menu) shows only discounted ones.
+// "/" shows every product. Filters and sorting come from the URL: "/?deals=1" (Deals in the menu
+// and the On sale filter) shows only discounted products, "?rating=4" only top rated, "?sort=…" the order.
 export default async function Home({ searchParams }: HomeProps) {
-  const [{ deals }, products] = await Promise.all([
-    searchParams,
-    getProducts(),
-  ]);
-  const showDeals = deals === "1";
-  const shown = showDeals
-    ? products.filter(
-        (product) =>
-          getDiscountPercent(product.price, product.discountedPrice) > 0,
-      )
-    : products;
+  const [params, products] = await Promise.all([searchParams, getProducts()]);
+  const options = parseListOptions(params);
+  const shown = sortProducts(filterProducts(products, options), options.sort);
+  const filtered = options.onSale || options.topRated;
 
   return (
     <div className="page-container py-6">
-      {!showDeals && <MidnightBanner />}
+      <div className="mb-6 flex gap-2">
+        <ProductSearch products={products} />
+        <ProductToolbar options={options} />
+      </div>
+      {!options.onSale && <MidnightBanner />}
       <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-        <HomeHeading showDeals={showDeals} />
+        <HomeHeading showDeals={options.onSale} />
         <p className="text-small text-ink-muted">{shown.length} products</p>
-        {showDeals && (
+        {filtered && (
           <Link
-            href="/"
+            href={listHref({ ...options, onSale: false, topRated: false })}
             className="ml-auto inline-flex min-h-10 items-center rounded-lg border-2 border-link px-4 text-label font-bold text-link hover:bg-surface"
           >
             Show all
