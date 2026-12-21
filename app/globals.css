@@ -13,14 +13,21 @@
   @apply mx-auto w-full max-w-7xl px-4 md:px-6;
 }
 
-/* Product images in Strip: stronger colours, plus the painted poster from PosterImage when ready. */
-@utility poster-image {
-  filter: saturate(1.4) contrast(1.18) brightness(1.04);
-  content: var(--poster, normal);
+/* Floating panel under a field or button: the search results and the filter and sort menus. */
+@utility dropdown-panel {
+  @apply rounded-lg border border-link bg-surface p-1.5 text-ink shadow-lift;
+
+  @variant office {
+    border-color: var(--color-line);
+  }
+}
+
+/* Product photos: a small colour and contrast boost in Strip, the plain photo in Office. */
+@utility product-image {
+  filter: saturate(1.15) contrast(1.08);
 
   @variant office {
     filter: none;
-    content: normal;
   }
 }
 
