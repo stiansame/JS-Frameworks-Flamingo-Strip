@@ -7,30 +7,27 @@ import {
   type ListOptions,
 } from "@/features/products/listOptions";
 import type { Product } from "@/lib/types";
+import { makeProduct } from "@/tests/makeProduct";
 
-function product(
-  title: string,
-  price: number,
-  discountedPrice: number,
-  rating: number,
-  tags: string[] = [],
-): Product {
-  return {
-    id: title,
-    title,
-    price,
-    discountedPrice,
-    rating,
-    tags,
-    description: "",
-    image: { url: "", alt: "" },
-    reviews: [],
-  };
-}
-
-const watch = product("Black watch", 400, 300, 3, ["accessories", "watches"]); // on sale, low rating
-const bag = product("Red bag", 760, 760, 5); // full price, top rated
-const earrings = product("Gold Earrings", 1000, 800, 4.6); // on sale, top rated
+const watch = makeProduct({
+  title: "Black watch",
+  price: 400,
+  discountedPrice: 300,
+  rating: 3,
+  tags: ["accessories", "watches"],
+}); // on sale, low rating
+const bag = makeProduct({
+  title: "Red bag",
+  price: 760,
+  discountedPrice: 760,
+  rating: 5,
+}); // full price, top rated
+const earrings = makeProduct({
+  title: "Gold Earrings",
+  price: 1000,
+  discountedPrice: 800,
+  rating: 4.6,
+}); // on sale, top rated
 const products = [watch, bag, earrings];
 
 const defaults: ListOptions = {

@@ -54,10 +54,7 @@ export function CartView() {
                 ))}
               </ul>
             )}
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center rounded-lg border-2 border-link px-5 text-label font-bold text-link hover:bg-surface"
-            >
+            <Link href="/" className="button-outline">
               ← Keep shopping
             </Link>
           </div>

@@ -13,7 +13,6 @@ type NavLinksProps = {
   links: readonly NavLink[];
   className?: string;
   linkClassName?: string;
-  onNavigate?: () => void;
 };
 
 // The list itself. current is the href of the page we are on, or null while unknown.
@@ -21,7 +20,6 @@ function LinkList({
   links,
   className,
   linkClassName,
-  onNavigate,
   current,
 }: NavLinksProps & { current: string | null }) {
   return (
@@ -32,7 +30,6 @@ function LinkList({
             href={link.href}
             aria-current={link.href === current ? "page" : undefined}
             className={`decoration-2 underline-offset-8 aria-[current=page]:text-link aria-[current=page]:underline ${linkClassName ?? ""}`}
-            onClick={onNavigate}
           >
             {link.label}
           </Link>

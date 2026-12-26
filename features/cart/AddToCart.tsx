@@ -22,7 +22,7 @@ export function AddToCart({ product }: { product: Product }) {
       <button
         type="button"
         onClick={handleAdd}
-        className="min-h-11 flex-1 rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow md:flex-none"
+        className="button-primary flex-1 md:flex-none"
       >
         Add to cart
       </button>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Monoton, Outfit, Righteous } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
 
@@ -47,11 +47,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Hidden until focused with Tab: lets keyboard users jump past the header. */}
         <a
           href="#main"
-          className="sr-only rounded-lg bg-surface px-4 py-2 text-label font-bold text-link focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+          className="sr-only rounded-lg bg-surface text-label font-bold text-link focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
-        <ThemeProvider>
+        <ThemeProvider
+          attribute="data-mode"
+          themes={["strip", "office"]}
+          defaultTheme="strip"
+          enableSystem={false}
+        >
           <Header />
           <main id="main" className="flex-1">
             {children}

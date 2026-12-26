@@ -24,10 +24,7 @@ export function SuccessMessage({
         {title}
       </h1>
       <div className="mt-4 mb-5 flex max-w-sm flex-col gap-4">{children}</div>
-      <Link
-        href="/"
-        className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow"
-      >
+      <Link href="/" className="button-primary">
         Back to the shop
       </Link>
     </div>

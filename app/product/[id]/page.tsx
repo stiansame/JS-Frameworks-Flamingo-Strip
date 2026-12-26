@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
 import { Rating } from "@/components/ui/Rating";
+import { WasPrice } from "@/components/ui/WasPrice";
 import { AddToCart } from "@/features/cart/AddToCart";
 import { ReviewList } from "@/features/products/ReviewList";
 import { ApiError, getProduct } from "@/lib/api";
@@ -126,16 +127,11 @@ export default async function ProductPage({
               <span className="font-heading text-h1 text-price">
                 {formatPrice(discountedPrice)}
               </span>
+              <WasPrice price={price} discountedPrice={discountedPrice} />
               {discount > 0 && (
-                <>
-                  <span className="text-ink-muted line-through">
-                    <span className="sr-only">Was </span>
-                    {formatPrice(price)}
-                  </span>
-                  <span className="rounded-full bg-sale px-2 text-label font-bold text-on-sale">
-                    −{discount}%<span className="sr-only"> off</span>
-                  </span>
-                </>
+                <span className="rounded-full bg-sale px-2 text-label font-bold text-on-sale">
+                  −{discount}%<span className="sr-only"> off</span>
+                </span>
               )}
             </p>
             {discount > 0 && (
