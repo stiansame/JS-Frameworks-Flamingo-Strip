@@ -12,8 +12,10 @@ export default function CheckoutSuccessPage() {
       <ClearCart />
       <SuccessMessage title="Deal closed.">
         <p>
-          Your order is on its way, no paperwork, no follow-up questions. The
-          cart has been emptied.
+          Your order is on its way!
+          <br />
+          No paperwork, no follow-up questions. <br />
+          The cart has been emptied.
         </p>
         <p className="text-small text-link">Order #FS-1986-0412</p>
       </SuccessMessage>

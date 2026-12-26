@@ -28,6 +28,7 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
+    reset,
     setError,
     formState: { errors, isSubmitted, isSubmitting, isSubmitSuccessful },
   } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
@@ -52,7 +53,9 @@ export function ContactForm() {
     return (
       <SuccessMessage title="Message received." headingRef={focusHeading}>
         <p>
-          The manager will get back to you. Probably. The form has been cleared.
+          The manager will get back to you. <br />
+          Probably... <br />
+          The form has been cleared.
         </p>
       </SuccessMessage>
     );
@@ -106,13 +109,23 @@ export function ContactForm() {
           );
         })}
         {errors.root && <ErrorMessage>{errors.root.message}</ErrorMessage>}
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="min-h-11 self-start rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow"
-        >
-          {isSubmitting ? "Sending..." : "Send message"}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="min-h-11 rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow"
+          >
+            {isSubmitting ? "Sending..." : "Send message"}
+          </button>
+          <button
+            type="button"
+            disabled={isSubmitting}
+            onClick={() => reset()}
+            className="min-h-11 rounded-lg border-2 border-link px-5 text-label font-bold text-link hover:bg-surface"
+          >
+            Clear form
+          </button>
+        </div>
       </form>
     </div>
   );
