@@ -13,6 +13,7 @@ function product(
   price: number,
   discountedPrice: number,
   rating: number,
+  tags: string[] = [],
 ): Product {
   return {
     id: title,
@@ -20,14 +21,14 @@ function product(
     price,
     discountedPrice,
     rating,
-    tags: [],
+    tags,
     description: "",
     image: { url: "", alt: "" },
     reviews: [],
   };
 }
 
-const watch = product("Black watch", 400, 300, 3); // on sale, low rating
+const watch = product("Black watch", 400, 300, 3, ["accessories", "watches"]); // on sale, low rating
 const bag = product("Red bag", 760, 760, 5); // full price, top rated
 const earrings = product("Gold Earrings", 1000, 800, 4.6); // on sale, top rated
 const products = [watch, bag, earrings];
@@ -36,6 +37,7 @@ const defaults: ListOptions = {
   sort: "featured",
   onSale: false,
   topRated: false,
+  tag: null,
 };
 
 const titles = (list: Product[]) => list.map((p) => p.title);
@@ -45,15 +47,30 @@ describe("parseListOptions", () => {
     expect(parseListOptions({})).toEqual(defaults);
   });
 
-  it("reads sort, deals and rating", () => {
+  it("reads sort, deals, rating and tag", () => {
     expect(
-      parseListOptions({ sort: "price-desc", deals: "1", rating: "4" }),
-    ).toEqual({ sort: "price-desc", onSale: true, topRated: true });
+      parseListOptions({
+        sort: "price-desc",
+        deals: "1",
+        rating: "4",
+        tag: "perfume",
+      }),
+    ).toEqual({
+      sort: "price-desc",
+      onSale: true,
+      topRated: true,
+      tag: "perfume",
+    });
   });
 
   it("falls back to the default for unknown or repeated values", () => {
     expect(
-      parseListOptions({ sort: "cheapest", deals: ["1", "1"], rating: "3" }),
+      parseListOptions({
+        sort: "cheapest",
+        deals: ["1", "1"],
+        rating: "3",
+        tag: "",
+      }),
     ).toEqual(defaults);
   });
 });
@@ -68,9 +85,14 @@ describe("listHref", () => {
   });
 
   it("combines every option", () => {
-    expect(listHref({ sort: "name", onSale: true, topRated: true })).toBe(
-      "/?deals=1&rating=4&sort=name",
-    );
+    expect(
+      listHref({
+        sort: "name",
+        onSale: true,
+        topRated: true,
+        tag: "skin care",
+      }),
+    ).toBe("/?deals=1&rating=4&tag=skin+care&sort=name");
   });
 });
 
@@ -89,6 +111,13 @@ describe("filterProducts", () => {
     expect(
       titles(filterProducts(products, { ...defaults, topRated: true })),
     ).toEqual(["Red bag", "Gold Earrings"]);
+  });
+
+  it("keeps only products with the tag", () => {
+    expect(
+      titles(filterProducts(products, { ...defaults, tag: "watches" })),
+    ).toEqual(["Black watch"]);
+    expect(filterProducts(products, { ...defaults, tag: "watch" })).toEqual([]);
   });
 
   it("combines filters", () => {

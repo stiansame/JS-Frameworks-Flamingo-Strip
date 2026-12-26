@@ -5,9 +5,15 @@ import { Suspense } from "react";
 import { HomeHeading } from "@/features/products/HomeHeading";
 import { ProductGridSkeleton } from "@/features/products/ProductGrid";
 
-// Reads the deals filter from the URL, so the heading matches the page that is loading.
+// Reads the deals and tag filters from the URL, so the heading matches the page that is loading.
 function LoadingHeading() {
-  return <HomeHeading showDeals={useSearchParams().get("deals") === "1"} />;
+  const params = useSearchParams();
+  return (
+    <HomeHeading
+      showDeals={params.get("deals") === "1"}
+      tag={params.get("tag")}
+    />
+  );
 }
 
 // Shown while the home page fetches products. Next wraps the page in Suspense with this as fallback.
@@ -16,7 +22,7 @@ export default function Loading() {
   return (
     <div className="page-container py-6">
       <div className="mb-4">
-        <Suspense fallback={<HomeHeading showDeals={false} />}>
+        <Suspense fallback={<HomeHeading showDeals={false} tag={null} />}>
           <LoadingHeading />
         </Suspense>
       </div>
