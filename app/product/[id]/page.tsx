@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
 import { Rating } from "@/components/ui/Rating";
-import { QuantitySelector } from "@/features/products/QuantitySelector";
+import { AddToCart } from "@/features/cart/AddToCart";
 import { ReviewList } from "@/features/products/ReviewList";
 import { ApiError, getProduct } from "@/lib/api";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
@@ -44,6 +44,7 @@ export default async function ProductPage({
   params,
 }: PageProps<"/product/[id]">) {
   const { id } = await params;
+  const product = await loadProduct(id);
   const {
     title,
     description,
@@ -53,7 +54,7 @@ export default async function ProductPage({
     rating,
     tags,
     reviews,
-  } = await loadProduct(id);
+  } = product;
   const discount = getDiscountPercent(price, discountedPrice);
   const category = tags[0];
 
@@ -145,7 +146,7 @@ export default async function ProductPage({
           </div>
 
           <p>{description}</p>
-          <QuantitySelector />
+          <AddToCart product={product} />
         </div>
       </section>
       <section aria-labelledby="reviews" className="mt-8">

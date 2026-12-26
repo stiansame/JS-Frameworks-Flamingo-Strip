@@ -4,6 +4,7 @@ import flamingo from "@/app/icon.svg";
 import { CartIcon } from "@/components/ui/icons";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { NavLinks } from "@/components/ui/NavLinks";
+import { CartCount } from "@/features/cart/CartCount";
 import { ModeToggle } from "@/features/theme/ModeToggle";
 
 const NAV_LINKS = [
@@ -41,9 +42,10 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2">
           <ModeToggle />
-          <Link href="/cart" className="icon-button">
+          <Link href="/cart" className="relative icon-button">
             <CartIcon />
-            <span className="sr-only">Cart</span>
+            <span className="sr-only">Cart </span>
+            <CartCount />
           </Link>
         </div>
       </div>

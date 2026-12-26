@@ -11,6 +11,7 @@ RootLayout              html and body for every page, fonts, page title and desc
     │   ├── NavLinks    menu links with the current page marked (CurrentLinkList ── LinkList)
     │   ├── MobileMenu  hamburger button and drop-down menu below 768px ── NavLinks
     │   ├── ModeToggle  switches between Strip and Office mode
+    │   ├── CartCount   number on the cart icon ── useCartStore, getCartCount
     │   └── icons       CartIcon, MenuIcon, CloseIcon, ComputerIcon, FlamingoIcon (via Icon)
     ├── Home            "/": search, filter and sort, banner, heading, product count and the grid (options from the URL)
     │   ├── ProductSearch   live search over every product ── SearchHit, searchProducts, splitMatch, SearchIcon
@@ -25,13 +26,14 @@ RootLayout              html and body for every page, fonts, page title and desc
     ├── ProductPage     "/product/<id>": breadcrumbs, image, price, quantity and reviews
     │   ├── loadProduct ── getProduct ── request ── ApiError   (404 page for an unknown ID, also used by generateMetadata)
     │   ├── DiscountBadge, Rating, formatPrice, getDiscountPercent
-    │   ├── QuantitySelector
+    │   ├── AddToCart ── QuantitySelector, useCartStore, showCartToast
     │   └── ReviewList ── Rating
     ├── ProductLoading  "/product/<id>" while loading: skeleton with the same columns
     ├── ErrorPage       any page that throws: heading, ErrorMessage ── AlertIcon
-    └── Footer          copyright and course line on every page
+    ├── Footer          copyright and course line on every page
+    └── Toaster         shows the toasts (sonner)
 
-useCartStore            the cart, saved in localStorage (used from #14 on)
+useCartStore            the cart, saved in localStorage
 └── getCartCount, getCartTotal, getCartSavings   calculated from the cart lines
 ```
 
@@ -42,7 +44,7 @@ useCartStore            the cart, saved in localStorage (used from #14 on)
 <!-- prettier-ignore -->
 | Function | File | What it does | Uses | Used by |
 | --- | --- | --- | --- | --- |
-| `RootLayout` | `app/layout.tsx` | Wraps every page in `<html lang="en">` (with `suppressHydrationWarning`, because next-themes sets `data-mode` before React hydrates) and `<body>` with a "Skip to content" link (hidden until focused with Tab, jumps to `<main id="main">`), `ThemeProvider`, `Header`, a shared `<main>` that fills the height between them, and `Footer`, loads Monoton, Righteous, Outfit and Inter (not preloaded) as CSS variables for the font roles and sets the site title (with a template for page titles) and description (`metadata`). | `globals.css`, `ThemeProvider`, `Header`, `Footer` | Next.js (root of the app) |
+| `RootLayout` | `app/layout.tsx` | Wraps every page in `<html lang="en">` (with `suppressHydrationWarning`, because next-themes sets `data-mode` before React hydrates) and `<body>` with a "Skip to content" link (hidden until focused with Tab, jumps to `<main id="main">`), `ThemeProvider`, `Header`, a shared `<main>` that fills the height between them, `Footer` and sonner's `Toaster`, loads Monoton, Righteous, Outfit and Inter (not preloaded) as CSS variables for the font roles and sets the site title (with a template for page titles) and description (`metadata`). | `globals.css`, `ThemeProvider`, `Header`, `Footer`, `Toaster` (sonner) | Next.js (root of the app) |
 | `Home` | `app/page.tsx` | The home page. Reads sort and filters from `searchParams` (`parseListOptions`), so it is rendered per request; the API answer itself is cached for an hour in `request`. Shows a row with `ProductSearch` (over every product) and `ProductToolbar`, then `MidnightBanner` (hidden when On sale is active), the heading, the product count and the filtered, sorted products. `/?deals=1` (Deals in the menu, the banner button and the On sale filter) shows "Midnight Markdown deals", and `/?tag=<tag>` (the category link on a product page) shows one category with the tag as heading. While a filter is active, "Show all" links back with the filters off and the sort kept. If the fetch fails, the error is thrown on to `ErrorPage`. | `getProducts`, `parseListOptions`, `filterProducts`, `sortProducts`, `listHref`, `ProductSearch`, `ProductToolbar`, `MidnightBanner`, `HomeHeading`, `ProductGrid`, `next/link` | Next.js (route `/`) |
 | `HomeHeading` | `features/products/HomeHeading.tsx` | The home page's `<h1>`: "Hot right now", or "Midnight Markdown deals" when `showDeals` is true. With a `tag` it shows the tag instead ("Perfume"), or "Perfume deals" when both are active. Shared, so the page and its loading UI always show the same heading. | – | `Home`, `Loading`, `LoadingHeading` |
 | `MidnightBanner` | `features/products/MidnightBanner.tsx` | Sale banner in an `<aside>` with "Midnight Markdown" and a "Shop the deals" link to `/?deals=1`. Pink-orange-yellow gradient in both modes. The title is a paragraph, not a heading, because the banner comes before the page's `<h1>`. The link has a dark focus ring, because the cyan one is almost invisible on yellow. | `next/link` | `Home` |
@@ -67,13 +69,13 @@ useCartStore            the cart, saved in localStorage (used from #14 on)
 | `generateMetadata` | `app/product/[id]/page.tsx` | Sets the product title as page title; the template in `RootLayout` adds "\| Flamingo Strip". | `loadProduct` | Next.js |
 | `generateStaticParams` | `app/product/[id]/page.tsx` | Returns an empty list: no product pages are built in advance, each is built on its first visit and then cached. This also makes an unknown ID answer with status 404 instead of 200. | – | Next.js |
 | `ProductLoading` | `app/product/[id]/loading.tsx` | Pulsing skeleton with the same columns as the product page. Hidden from screen readers; a status text says "Loading product..." instead. | – | Next.js (loading UI for `/product/<id>`) |
-| `QuantitySelector` | `features/products/QuantitySelector.tsx` | Client component. Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it. The number is not used until Add to cart (#14). | `useState` | `ProductPage` |
+| `QuantitySelector` | `features/products/QuantitySelector.tsx` | Client component. Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it. The parent owns the number (`quantity`) and gets the new one through `onChange`. | – | `AddToCart` (later the cart page) |
 | `ReviewList` | `features/products/ReviewList.tsx` | Reviews with name, rating and text in a grid (1 column, 2 from 640px, 3 from 1024px), or "No reviews yet." Pink outline and glow like the header in Strip, a plain line in Office. | `Rating` | `ProductPage` |
 | `DiscountBadge` | `components/ui/DiscountBadge.tsx` | Star-shaped sale sticker with the discount in percent, for example "−15%", tilted 15° counter-clockwise. The star is a CSS `clip-path` from the Figma sticker. A drop shadow sits on a wrapper, because `clip-path` would cut a shadow on the star itself. | – | `ProductCard`, `ProductPage` |
 | `Rating` | `components/ui/Rating.tsx` | Stars rounded to the nearest whole star plus the exact rating, or "No ratings yet" for 0. Screen readers hear "Rated 4.6 out of 5". | – | `ProductCard`, `ProductPage`, `ReviewList` |
 | `ErrorMessage` | `components/ui/ErrorMessage.tsx` | Red-bordered error box with an alert icon. `role="alert"` makes screen readers announce it at once. | `AlertIcon` | `ErrorPage` |
 | `ThemeProvider` | `features/theme/ThemeProvider.tsx` | Client component that wraps next-themes with the project settings: sets `data-mode` on `<html>`, allows only `strip` and `office`, starts in Strip and ignores the operating system setting. Remembers the choice in `localStorage` (`theme`) and sets the mode before the page is shown, so it never flashes the wrong mode. | next-themes | `RootLayout` |
-| `Header` | `components/ui/Header.tsx` | Server component on every page. Full-width bar with pink bottom line and glow; the content inside keeps the page width. Holds the logo (18px on mobile, 22px from 768px, 34px from 1024px; Twemoji flamingo from `app/icon.svg`, the same file as the favicon, on desktop only), the main menu (Shop, Deals on `/?deals=1`, Contact) from desktop width, the mode toggle and the cart link. Owns the list of menu links. | `NavLinks`, `MobileMenu`, `ModeToggle`, `CartIcon`, `next/link`, `next/image` | `RootLayout` |
+| `Header` | `components/ui/Header.tsx` | Server component on every page. Full-width bar with pink bottom line and glow; the content inside keeps the page width. Holds the logo (18px on mobile, 22px from 768px, 34px from 1024px; Twemoji flamingo from `app/icon.svg`, the same file as the favicon, on desktop only), the main menu (Shop, Deals on `/?deals=1`, Contact) from desktop width, the mode toggle and the cart link with `CartCount`. Owns the list of menu links. | `NavLinks`, `MobileMenu`, `ModeToggle`, `CartIcon`, `CartCount`, `next/link`, `next/image` | `RootLayout` |
 | `MobileMenu` | `components/ui/MobileMenu.tsx` | Client component, mobile only. Hamburger button that opens and closes a menu panel under the header (`aria-expanded`, `aria-controls`); the icon switches to a close icon while open. Closes when a link is clicked. | `NavLinks`, `MenuIcon`, `CloseIcon` | `Header` |
 | `NavLinks` | `components/ui/NavLinks.tsx` | Client component. The menu links with the current page marked by `aria-current="page"`, shown as link colour plus underline. Wraps `CurrentLinkList` in `Suspense` (required by `useSearchParams`); until the URL is read, the same links show unmarked. Callers pass their own layout classes and an optional click handler. | `CurrentLinkList`, `LinkList` | `Header`, `MobileMenu` |
 | `CurrentLinkList` | `components/ui/NavLinks.tsx` | Private. Finds the current link from the URL. `/` and `/?deals=1` share a path, so the `deals` query decides between Shop and Deals. | `usePathname`, `useSearchParams`, `LinkList` | `NavLinks` |
@@ -88,11 +90,15 @@ useCartStore            the cart, saved in localStorage (used from #14 on)
 | `getProduct` | `lib/api.ts` | Fetches one product by id (`GET /online-shop/<id>`) and returns it. Throws `ApiError` with status 404 if it does not exist. | `request`, `ProductResponse` | `loadProduct` |
 | `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | `ProductCard`, `SearchHit`, `ProductPage` (later the cart) |
 | `getDiscountPercent` | `lib/price.ts` | Whole-number discount in percent from `price` and `discountedPrice`; 0 when not on sale or the price is invalid. | – | `ProductCard`, `SearchHit`, `ProductPage`, `filterProducts` |
-| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | – (from #14) |
-| `addItem` | `features/cart/cartStore.ts` | Action. Adds a product with the given quantity. If it is already in the cart, the quantity increases and the line gets the newest price. | – | – (from #14) |
+| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | `AddToCart`, `CartCount` |
+| `addItem` | `features/cart/cartStore.ts` | Action. Adds a product with the given quantity. If it is already in the cart, the quantity increases and the line gets the newest price. | – | `AddToCart` |
 | `updateQuantity` | `features/cart/cartStore.ts` | Action. Sets the quantity of one line, never below 1. | – | – (from #15) |
 | `removeItem` | `features/cart/cartStore.ts` | Action. Removes one line. | – | – (from #15) |
 | `clearCart` | `features/cart/cartStore.ts` | Action. Empties the cart. | – | – (from #16) |
-| `getCartCount` | `features/cart/cartStore.ts` | Number of products in the cart, counting quantities. | – | – (from #14) |
+| `getCartCount` | `features/cart/cartStore.ts` | Number of products in the cart, counting quantities. | – | `CartCount` |
 | `getCartTotal` | `features/cart/cartStore.ts` | What the customer pays: `discountedPrice` times quantity, for every line. | – | – (from #15) |
 | `getCartSavings` | `features/cart/cartStore.ts` | How much the discounts take off: the difference between `price` and `discountedPrice` times quantity, for every line. | – | – (from #15) |
+| `AddToCart` | `features/cart/AddToCart.tsx` | Client component. Quantity and the "Add to cart" button on the product page. Owns the chosen quantity, which stays after adding. | `useState`, `useCartStore`, `handleAdd`, `QuantitySelector` | `ProductPage` |
+| `handleAdd` | `features/cart/AddToCart.tsx` | Private. Runs on click: adds the chosen quantity to the cart and shows the toast. | `addItem`, `showCartToast` | `AddToCart` |
+| `CartCount` | `features/cart/CartCount.tsx` | Client component. Number on the cart icon, hidden when the cart is empty. Screen readers hear "Cart 4". | `useCartStore`, `getCartCount` | `Header` |
+| `showCartToast` | `features/cart/cartToast.tsx` | The one function behind every toast. Names the product and says "added to cart" (green, with a "View cart" link) or "removed from cart" (red). Colours come from the design tokens, so it follows Strip and Office mode. | `toast` (sonner), `next/link` | `handleAdd` (removal from #15) |
