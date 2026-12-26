@@ -122,7 +122,10 @@ export function HeroCarousel({ products }: { products: Product[] }) {
       aria-roledescription="carousel"
       className="relative mb-6 touch-pan-y overflow-hidden rounded-lg border border-line bg-surface"
       onPointerEnter={() => setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
+      // Keyboard focus still holds the carousel when the mouse leaves.
+      onPointerLeave={(event) =>
+        setHeld(event.currentTarget.querySelector(":focus-visible") !== null)
+      }
       onFocus={(event) => setHeld(event.target.matches(":focus-visible"))}
       onBlur={() => setHeld(false)}
       onPointerDown={(event) => {

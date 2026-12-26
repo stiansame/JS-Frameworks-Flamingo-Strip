@@ -45,14 +45,3 @@ export type ProductsResponse = ApiResponse<Product[], PaginationMeta>;
 
 /** GET /online-shop/<id>. Meta is an empty object. */
 export type ProductResponse = ApiResponse<Product, Record<string, never>>;
-
-/** Error body the API sends with 4xx and 5xx statuses. */
-export interface ApiErrorResponse {
-  errors: {
-    message: string;
-    code?: string;
-    path?: string[];
-  }[];
-  status: string;
-  statusCode: number;
-}
