@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import flamingo from "@/app/icon.svg";
+import { HeightChart } from "@/components/ui/HeightChart";
 
 type ErrorScreenProps = {
   code: string;
@@ -9,8 +10,6 @@ type ErrorScreenProps = {
   children: ReactNode;
   retry?: () => void;
 };
-
-const HEIGHTS = ["7 ft", "6 ft", "5 ft", "4 ft", "3 ft"];
 
 const BUTTON =
   "inline-flex min-h-11 items-center rounded-lg px-5 text-label font-bold";
@@ -30,16 +29,10 @@ export function ErrorScreen({
       {/* Hidden from screen readers, because the heading and the text say what happened. */}
       <div
         aria-hidden="true"
-        className="relative mb-5 w-full max-w-80 overflow-hidden rounded-lg border border-line bg-surface shadow-glow"
+        className="relative isolate mb-5 h-68 w-full max-w-80 overflow-hidden rounded-lg border border-line shadow-glow"
       >
-        {HEIGHTS.map((height) => (
-          <p
-            key={height}
-            className="flex h-13 items-end border-b border-line px-2 text-small text-ink-muted"
-          >
-            {height}
-          </p>
-        ))}
+        <HeightChart />
+        <div className="absolute inset-x-0 -top-16 -z-10 mx-auto size-80 bg-radial from-spotlight to-transparent to-70%" />
         <Image
           src={flamingo}
           alt=""
@@ -55,7 +48,7 @@ export function ErrorScreen({
 
       <div role={retry && "alert"}>
         <h1 className="font-heading text-h2">{title}</h1>
-        <p className="mt-4 mb-5 max-w-sm">{children}</p>
+        <p className="mt-4 mb-5 max-w-sm text-balance">{children}</p>
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         {retry && (

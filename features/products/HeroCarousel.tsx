@@ -10,13 +10,13 @@ import {
   type PointerEvent,
 } from "react";
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
+import { HeightChart } from "@/components/ui/HeightChart";
 import { ChevronIcon, PauseIcon, PlayIcon } from "@/components/ui/icons";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
 const ROTATE_MS = 5000;
 const MIN_SWIPE_PX = 40;
-const HEIGHT_CHART = ["7'0", "6'0", "5'0", "4'0", "3'0"];
 
 type SlideProps = { product: Product; active: boolean };
 
@@ -132,17 +132,8 @@ export function HeroCarousel({ products }: { products: Product[] }) {
       onPointerUp={handlePointerUp}
     >
       <div className="lg:grid lg:grid-cols-[3fr_2fr]">
-        <div className="relative isolate h-68 overflow-hidden bg-wall md:h-88">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 flex flex-col justify-around text-small font-bold text-on-wall"
-          >
-            {HEIGHT_CHART.map((height) => (
-              <span key={height} className="border-b border-on-wall/40 pl-3">
-                {height}
-              </span>
-            ))}
-          </div>
+        <div className="relative isolate h-68 overflow-hidden md:h-88">
+          <HeightChart />
           {/* Mobile: the row slides so the active product is centred. Each step is 64px plus the 8px gap. */}
           <ul
             style={{ "--index": index } as CSSProperties}
