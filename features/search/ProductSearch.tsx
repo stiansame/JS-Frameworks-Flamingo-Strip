@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SearchIcon } from "@/components/ui/icons";
+import { WasPrice } from "@/components/ui/WasPrice";
 import { searchProducts, splitMatch } from "@/features/search/search";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
@@ -147,12 +148,7 @@ function SearchHit({ product, term }: { product: Product; term: string }) {
         <span className="font-bold text-price">
           {formatPrice(discountedPrice)}
         </span>
-        {discount > 0 && (
-          <span className="text-ink-muted line-through">
-            <span className="sr-only">Was </span>
-            {formatPrice(price)}
-          </span>
-        )}
+        <WasPrice price={price} discountedPrice={discountedPrice} />
       </span>
     </Link>
   );

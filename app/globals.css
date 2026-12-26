@@ -8,6 +8,15 @@
   @apply inline-flex size-10.5 items-center justify-center rounded-lg border border-transparent text-link hover:border-line hover:bg-surface;
 }
 
+/* The two button looks, for buttons and links. */
+@utility button-primary {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow;
+}
+
+@utility button-outline {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-link px-5 text-label font-bold text-link hover:bg-surface;
+}
+
 /* Shared content width for header, main and footer. Backgrounds stay full width. */
 @utility page-container {
   @apply mx-auto w-full max-w-7xl px-4 md:px-6;
@@ -81,8 +90,6 @@
   /* Type scale from the Figma text styles. Tailwind's default sizes are removed,
      so only these exist. Label is for buttons and labels, card for prices. */
   --text-*: initial;
-  --text-display: 4.5rem;
-  --text-display--line-height: 1;
   --text-hero: 3rem;
   --text-hero--line-height: 1.05;
   --text-h1: 2.125rem;

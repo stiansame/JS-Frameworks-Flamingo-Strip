@@ -51,7 +51,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 topRated: false,
                 tag: null,
               })}
-              className="ml-auto inline-flex min-h-10 items-center rounded-lg border-2 border-link px-4 text-label font-bold text-link hover:bg-surface"
+              className="ml-auto button-outline min-h-10 px-4"
             >
               Show all
             </Link>

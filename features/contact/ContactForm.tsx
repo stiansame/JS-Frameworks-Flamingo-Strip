@@ -115,7 +115,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-11 rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow"
+            className="button-primary"
           >
             {isSubmitting ? "Sending..." : "Send message"}
           </button>
@@ -123,7 +123,7 @@ export function ContactForm() {
             type="button"
             disabled={isSubmitting}
             onClick={() => reset()}
-            className="min-h-11 rounded-lg border-2 border-link px-5 text-label font-bold text-link hover:bg-surface"
+            className="button-outline"
           >
             Clear form
           </button>

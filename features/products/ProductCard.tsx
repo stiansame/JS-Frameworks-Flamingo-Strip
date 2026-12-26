@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
 import { Rating } from "@/components/ui/Rating";
+import { WasPrice } from "@/components/ui/WasPrice";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
@@ -32,16 +33,11 @@ export function ProductCard({ product }: { product: Product }) {
         <h2 title={title} className="truncate text-body font-bold">
           {title}
         </h2>
-        <p className="flex items-baseline gap-2">
+        <p className="flex items-baseline gap-2 text-small">
           <span className="text-card font-bold text-price">
             {formatPrice(discountedPrice)}
           </span>
-          {discount > 0 && (
-            <span className="text-small text-ink-muted line-through">
-              <span className="sr-only">Was </span>
-              {formatPrice(price)}
-            </span>
-          )}
+          <WasPrice price={price} discountedPrice={discountedPrice} />
         </p>
         <Rating value={rating} />
       </div>

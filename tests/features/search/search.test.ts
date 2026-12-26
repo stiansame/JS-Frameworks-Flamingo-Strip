@@ -1,26 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { searchProducts, splitMatch } from "@/features/search/search";
-import type { Product } from "@/lib/types";
-
-// Only title and tags matter to the search, so the rest is filler.
-function product(title: string, tags: string[] = []): Product {
-  return {
-    id: title,
-    title,
-    tags,
-    description: "",
-    price: 10,
-    discountedPrice: 10,
-    image: { url: "", alt: "" },
-    rating: 0,
-    reviews: [],
-  };
-}
+import { makeProduct } from "@/tests/makeProduct";
 
 const products = [
-  product("Gold headphones", ["electronics"]),
-  product("Gold Earrings", ["fashion", "jewelry"]),
-  product("Black watch", ["fashion"]),
+  makeProduct({ title: "Gold headphones", tags: ["electronics"] }),
+  makeProduct({ title: "Gold Earrings", tags: ["fashion", "jewelry"] }),
+  makeProduct({ title: "Black watch", tags: ["fashion"] }),
 ];
 
 describe("searchProducts", () => {

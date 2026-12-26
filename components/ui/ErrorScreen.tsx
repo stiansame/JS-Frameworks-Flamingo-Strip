@@ -11,11 +11,6 @@ type ErrorScreenProps = {
   retry?: () => void;
 };
 
-const BUTTON =
-  "inline-flex min-h-11 items-center rounded-lg px-5 text-label font-bold";
-const PRIMARY = `${BUTTON} bg-primary text-on-primary shadow-glow`;
-const OUTLINED = `${BUTTON} border-2 border-link text-link hover:bg-surface`;
-
 // Full-page error with a police photo of the flamingo, shared by the 404 page and the error page.
 // With retry it also shows "Try again", and the flamingo is upside down.
 export function ErrorScreen({
@@ -52,14 +47,14 @@ export function ErrorScreen({
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         {retry && (
-          <button type="button" onClick={retry} className={PRIMARY}>
+          <button type="button" onClick={retry} className="button-primary">
             Try again
           </button>
         )}
-        <Link href="/" className={retry ? OUTLINED : PRIMARY}>
+        <Link href="/" className={retry ? "button-outline" : "button-primary"}>
           Back to the shop
         </Link>
-        <Link href="/contact" className={OUTLINED}>
+        <Link href="/contact" className="button-outline">
           Contact us
         </Link>
       </div>

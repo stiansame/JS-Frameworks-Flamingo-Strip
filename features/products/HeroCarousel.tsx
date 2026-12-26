@@ -12,6 +12,7 @@ import {
 import { DiscountBadge } from "@/components/ui/DiscountBadge";
 import { HeightChart } from "@/components/ui/HeightChart";
 import { ChevronIcon, PauseIcon, PlayIcon } from "@/components/ui/icons";
+import { WasPrice } from "@/components/ui/WasPrice";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
@@ -65,16 +66,11 @@ function Placard({ product, active }: SlideProps) {
         <span className="font-heading text-h2 text-shadow-neon md:text-hero office:text-shadow-none">
           {title}
         </span>
-        <span className="flex items-baseline gap-2">
+        <span className="flex items-baseline gap-2 text-small">
           <span className="text-h3 font-bold text-price">
             {formatPrice(discountedPrice)}
           </span>
-          {discountedPrice < price && (
-            <span className="text-small text-ink-muted line-through">
-              <span className="sr-only">Was </span>
-              {formatPrice(price)}
-            </span>
-          )}
+          <WasPrice price={price} discountedPrice={discountedPrice} />
         </span>
         <span>{description}</span>
       </Link>

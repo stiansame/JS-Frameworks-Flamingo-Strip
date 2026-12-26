@@ -1,5 +1,5 @@
 // API client for the Noroff Online Shop. All requests and error handling go through here.
-import type { Product, ProductResponse, ProductsResponse } from "@/lib/types";
+import type { Product } from "@/lib/types";
 
 const API_BASE_URL = "https://v2.api.noroff.dev/online-shop";
 
@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Fetches a path under the base URL and returns the JSON body as T. */
+/** Fetches a path under the base URL and returns the content of the answer. */
 async function request<T>(path: string): Promise<T> {
   // Cached for an hour per URL, so the API is called at most once an hour.
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -24,17 +24,17 @@ async function request<T>(path: string): Promise<T> {
   // fetch only throws when the network fails, not on 4xx or 5xx.
   if (!response.ok) throw new ApiError(response.status);
 
-  return (await response.json()) as T;
+  // Every answer wraps its content in data.
+  const { data } = (await response.json()) as { data: T };
+  return data;
 }
 
 /** GET /online-shop: all products. */
-export async function getProducts(): Promise<Product[]> {
-  const { data } = await request<ProductsResponse>("");
-  return data;
+export function getProducts(): Promise<Product[]> {
+  return request("");
 }
 
 /** GET /online-shop/<id>: one product. Throws ApiError with status 404 if it does not exist. */
-export async function getProduct(id: string): Promise<Product> {
-  const { data } = await request<ProductResponse>(`/${encodeURIComponent(id)}`);
-  return data;
+export function getProduct(id: string): Promise<Product> {
+  return request(`/${encodeURIComponent(id)}`);
 }

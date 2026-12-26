@@ -37,10 +37,7 @@ export function CartSummary({ items }: { items: CartItem[] }) {
           {formatPrice(total)}
         </dd>
       </dl>
-      <Link
-        href="/checkout/success"
-        className="flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-label font-bold text-on-primary shadow-glow"
-      >
+      <Link href="/checkout/success" className="button-primary w-full">
         Checkout
       </Link>
     </section>

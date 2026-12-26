@@ -5,7 +5,7 @@ import {
   getCartTotal,
   useCartStore,
 } from "@/features/cart/cartStore";
-import type { Product } from "@/lib/types";
+import { makeProduct } from "@/tests/makeProduct";
 
 // Node has no window. persist looks for localStorage when the store is imported,
 // so this stand-in has to be in place before the imports run.
@@ -21,26 +21,12 @@ const storage = vi.hoisted(() => {
   return data;
 });
 
-function product(
-  title: string,
-  price: number,
-  discountedPrice: number,
-): Product {
-  return {
-    id: title,
-    title,
-    price,
-    discountedPrice,
-    description: "",
-    image: { url: "", alt: "" },
-    rating: 0,
-    tags: [],
-    reviews: [],
-  };
-}
-
-const watch = product("Black watch", 400, 300); // on sale
-const bag = product("Red bag", 760, 760); // full price
+const watch = makeProduct({
+  title: "Black watch",
+  price: 400,
+  discountedPrice: 300,
+}); // on sale
+const bag = makeProduct({ title: "Red bag", price: 760, discountedPrice: 760 }); // full price
 
 const { addItem, updateQuantity, removeItem, clearCart } =
   useCartStore.getState();

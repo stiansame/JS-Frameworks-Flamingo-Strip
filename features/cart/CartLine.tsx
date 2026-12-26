@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WasPrice } from "@/components/ui/WasPrice";
 import { useCartStore, type CartItem } from "@/features/cart/cartStore";
 import { showCartToast } from "@/features/cart/cartToast";
 import { QuantitySelector } from "@/features/products/QuantitySelector";
@@ -41,12 +42,7 @@ export function CartLine({
           <span className="font-bold text-price">
             {formatPrice(discountedPrice)}
           </span>
-          {discountedPrice < price && (
-            <span className="text-ink-muted line-through">
-              <span className="sr-only">Was </span>
-              {formatPrice(price)}
-            </span>
-          )}
+          <WasPrice price={price} discountedPrice={discountedPrice} />
         </p>
         <QuantitySelector
           quantity={quantity}

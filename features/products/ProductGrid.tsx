@@ -17,14 +17,14 @@ export function ProductGrid({ products }: { products: Product[] }) {
 }
 
 // Placeholder cards while products load.
-export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
+export function ProductGridSkeleton() {
   return (
     <>
       <p role="status" className="sr-only">
         Loading products...
       </p>
       <ul aria-hidden="true" className={`${GRID} motion-safe:animate-pulse`}>
-        {Array.from({ length: count }, (_, index) => (
+        {Array.from({ length: 8 }, (_, index) => (
           <li
             key={index}
             className="overflow-hidden rounded-lg border border-line bg-surface"

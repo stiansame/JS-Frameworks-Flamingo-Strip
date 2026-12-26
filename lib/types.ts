@@ -23,25 +23,3 @@ export interface Product {
   tags: string[];
   reviews: Review[];
 }
-
-export interface PaginationMeta {
-  isFirstPage: boolean;
-  isLastPage: boolean;
-  currentPage: number;
-  previousPage: number | null;
-  nextPage: number | null;
-  pageCount: number;
-  totalCount: number;
-}
-
-/** Every Noroff response wraps its content in data and meta. */
-export interface ApiResponse<T, M> {
-  data: T;
-  meta: M;
-}
-
-/** GET /online-shop */
-export type ProductsResponse = ApiResponse<Product[], PaginationMeta>;
-
-/** GET /online-shop/<id>. Meta is an empty object. */
-export type ProductResponse = ApiResponse<Product, Record<string, never>>;
