@@ -7,9 +7,9 @@ const GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4";
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <ul className={GRID}>
-      {products.map((product, index) => (
+      {products.map((product) => (
         <li key={product.id}>
-          <ProductCard product={product} eager={index < 4} />
+          <ProductCard product={product} />
         </li>
       ))}
     </ul>

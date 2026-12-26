@@ -7,13 +7,7 @@ import type { Product } from "@/lib/types";
 
 // One product in the grid. The whole card links to the product page.
 // The image has an empty alt: the title already names the link, so screen readers would hear it twice.
-export function ProductCard({
-  product,
-  eager = false,
-}: {
-  product: Product;
-  eager?: boolean;
-}) {
+export function ProductCard({ product }: { product: Product }) {
   const { id, title, image, price, discountedPrice, rating } = product;
   const discount = getDiscountPercent(price, discountedPrice);
 
@@ -25,7 +19,6 @@ export function ProductCard({
       {/* The wrapper crops the image, so the hover zoom stays inside its frame. */}
       <div className="overflow-hidden office:border-b office:border-line">
         <Image
-          loading={eager ? "eager" : "lazy"}
           src={image.url}
           alt=""
           width={400}

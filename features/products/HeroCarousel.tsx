@@ -39,7 +39,7 @@ function Suspect({ product, active }: SlideProps) {
           alt={title}
           width={300}
           height={300}
-          loading="eager"
+          loading={active ? "eager" : "lazy"}
           className={`size-full object-cover transition duration-500 ${active ? "product-image" : "brightness-75 grayscale"}`}
         />
         {active && discount > 0 && (
