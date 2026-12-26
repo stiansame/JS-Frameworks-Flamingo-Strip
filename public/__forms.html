@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form definition for Netlify Forms</title>
+  </head>
+  <body>
+    <!-- Never shown to visitors. Netlify finds forms in static HTML only, so this copy
+         tells it which fields the form in features/contact/ContactForm.tsx sends. -->
+    <form
+      name="contact"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <label>Full name <input name="name" /></label>
+      <label>Subject <input name="subject" /></label>
+      <label>Email <input name="email" /></label>
+      <label>Message <textarea name="message"></textarea></label>
+      <label>Leave this empty <input name="bot-field" /></label>
+    </form>
+  </body>
+</html>
