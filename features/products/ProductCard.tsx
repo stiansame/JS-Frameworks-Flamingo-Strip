@@ -20,17 +20,20 @@ export function ProductCard({
   return (
     <Link
       href={`/product/${id}`}
-      className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-150 ease-out hover:border-link hover:shadow-lift motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-103"
+      className="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-150 ease-out hover:border-link hover:shadow-lift motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-103"
     >
-      <Image
-        loading={eager ? "eager" : "lazy"}
-        src={image.url}
-        alt=""
-        width={400}
-        height={400}
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-        className="aspect-square w-full object-cover product-image office:border-b office:border-line"
-      />
+      {/* The wrapper crops the image, so the hover zoom stays inside its frame. */}
+      <div className="overflow-hidden office:border-b office:border-line">
+        <Image
+          loading={eager ? "eager" : "lazy"}
+          src={image.url}
+          alt=""
+          width={400}
+          height={400}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          className="aspect-square w-full object-cover product-image transition duration-150 ease-out motion-safe:group-hover:scale-105"
+        />
+      </div>
 
       <div className="flex flex-col gap-1 px-3 pt-2.5 pb-3">
         <h2 title={title} className="truncate text-body font-bold">

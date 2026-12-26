@@ -20,6 +20,8 @@ export interface ListOptions {
   sort: SortOption;
   onSale: boolean;
   topRated: boolean;
+  /** Only products with this tag, or null for all. Set by the category link on the product page. */
+  tag: string | null;
 }
 
 /** searchParams as Next.js gives them to a page. */
@@ -33,14 +35,16 @@ export function parseListOptions(params: SearchParams): ListOptions {
       "featured",
     onSale: params.deals === "1",
     topRated: params.rating === String(MIN_RATING),
+    tag: typeof params.tag === "string" && params.tag ? params.tag : null,
   };
 }
 
 /** The home page URL for the given options. Defaults are left out, so "/" stays "/". */
-export function listHref({ sort, onSale, topRated }: ListOptions): string {
+export function listHref({ sort, onSale, topRated, tag }: ListOptions): string {
   const params = new URLSearchParams();
   if (onSale) params.set("deals", "1");
   if (topRated) params.set("rating", String(MIN_RATING));
+  if (tag) params.set("tag", tag);
   if (sort !== "featured") params.set("sort", sort);
 
   const query = params.toString();
@@ -50,13 +54,14 @@ export function listHref({ sort, onSale, topRated }: ListOptions): string {
 /** Keeps the products that pass every active filter. */
 export function filterProducts(
   products: Product[],
-  { onSale, topRated }: ListOptions,
+  { onSale, topRated, tag }: ListOptions,
 ): Product[] {
   return products.filter(
     (product) =>
       (!onSale ||
         getDiscountPercent(product.price, product.discountedPrice) > 0) &&
-      (!topRated || product.rating >= MIN_RATING),
+      (!topRated || product.rating >= MIN_RATING) &&
+      (tag === null || product.tags.includes(tag)),
   );
 }
 

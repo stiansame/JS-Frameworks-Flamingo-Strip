@@ -31,7 +31,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Flamingo Strip",
+  title: { default: "Flamingo Strip", template: "%s | Flamingo Strip" },
   description: "Get your goods got at Flamingo Strip",
 };
 
