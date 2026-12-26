@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Monoton, Outfit, Righteous } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import { Header } from "@/components/ui/Header";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

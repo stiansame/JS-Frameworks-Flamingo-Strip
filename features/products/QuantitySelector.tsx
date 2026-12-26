@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
-
 const BUTTON =
   "size-11 rounded-lg text-body font-bold text-link disabled:cursor-not-allowed disabled:text-ink-muted disabled:opacity-50";
 
 // Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it.
-export function QuantitySelector() {
-  const [quantity, setQuantity] = useState(1);
-
+// The number belongs to the parent, which needs it to update the cart.
+export function QuantitySelector({
+  quantity,
+  onChange,
+}: {
+  quantity: number;
+  onChange: (quantity: number) => void;
+}) {
   return (
     <div
       role="group"
@@ -19,7 +22,7 @@ export function QuantitySelector() {
         type="button"
         aria-label="Decrease quantity"
         disabled={quantity === 1}
-        onClick={() => setQuantity((current) => current - 1)}
+        onClick={() => onChange(quantity - 1)}
         className={BUTTON}
       >
         −
@@ -28,7 +31,7 @@ export function QuantitySelector() {
       <button
         type="button"
         aria-label="Increase quantity"
-        onClick={() => setQuantity((current) => current + 1)}
+        onClick={() => onChange(quantity + 1)}
         className={BUTTON}
       >
         +
