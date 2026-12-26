@@ -101,3 +101,11 @@ export function SortIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 12l5 5 9-10" />
+    </Icon>
+  );
+}

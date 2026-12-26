@@ -33,6 +33,7 @@ RootLayout              html and body for every page, fonts, page title and desc
     │   └── CartView    loading, empty, or lines with a summary ── useCartStore, getCartCount
     │       ├── CartLine ── QuantitySelector, handleRemove (removeItem, showCartToast), updateQuantity, formatPrice
     │       └── CartSummary ── getCartTotal, getCartSavings, formatPrice
+    ├── CheckoutSuccessPage  "/checkout/success": order confirmation ── ClearCart (clearCart), CheckIcon
     ├── ErrorPage       any page that throws: heading, ErrorMessage ── AlertIcon
     ├── Footer          copyright and course line on every page
     └── Toaster         shows the toasts (sonner)
@@ -87,18 +88,18 @@ useCartStore            the cart, saved in localStorage
 | `ModeToggle` | `features/theme/ModeToggle.tsx` | Client component. One button that switches between Strip and Office mode. Shows the computer in Strip and the flamingo in Office; CSS (`office:`) picks the icon and the screen reader label, so server and browser render the same HTML. | `useTheme` (next-themes), `ComputerIcon`, `FlamingoIcon` | `Header` |
 | `Footer` | `components/ui/Footer.tsx` | Server component on every page. Full-width top line with the copyright year, name and course inside the page width. | – | `RootLayout` |
 | `Icon` | `components/ui/icons.tsx` | Private. Shared 24px SVG frame for every icon: stroke 2 in the current text colour, hidden from screen readers because the surrounding button or link carries the name. | – | the icon components |
-| `CartIcon`, `MenuIcon`, `CloseIcon`, `ComputerIcon`, `FlamingoIcon`, `AlertIcon`, `SearchIcon`, `FilterIcon`, `SortIcon` | `components/ui/icons.tsx` | The icons from the Figma style guide. Each accepts normal SVG props, such as `className`. | `Icon` | `Header`, `MobileMenu`, `ModeToggle`, `ErrorMessage`, `ProductSearch`, `ProductToolbar` |
+| `CartIcon`, `MenuIcon`, `CloseIcon`, `ComputerIcon`, `FlamingoIcon`, `AlertIcon`, `SearchIcon`, `FilterIcon`, `SortIcon`, `CheckIcon` | `components/ui/icons.tsx` | The icons from the Figma style guide. Each accepts normal SVG props, such as `className`. | `Icon` | `Header`, `MobileMenu`, `ModeToggle`, `ErrorMessage`, `ProductSearch`, `ProductToolbar`, `CheckoutSuccessPage` |
 | `request` | `lib/api.ts` | Private, generic fetch for every API call. Answers are cached for an hour (`next: { revalidate: 3600 }`). Throws `ApiError` with status 0 when the network fails, and with the API's own message and status when the response is not OK. Otherwise returns the JSON body as the given type. | `ApiError`, `ApiErrorResponse` | `getProducts`, `getProduct` |
 | `ApiError` | `lib/api.ts` | Error class with a `status`, so pages can tell "not found" (404) from other failures. | – | `request`, `loadProduct` |
 | `getProducts` | `lib/api.ts` | Fetches all products (`GET /online-shop`) and returns the `data` list. | `request`, `ProductsResponse` | `Home` |
 | `getProduct` | `lib/api.ts` | Fetches one product by id (`GET /online-shop/<id>`) and returns it. Throws `ApiError` with status 404 if it does not exist. | `request`, `ProductResponse` | `loadProduct` |
 | `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | `ProductCard`, `SearchHit`, `ProductPage`, `CartLine`, `CartSummary` |
 | `getDiscountPercent` | `lib/price.ts` | Whole-number discount in percent from `price` and `discountedPrice`; 0 when not on sale or the price is invalid. | – | `ProductCard`, `SearchHit`, `ProductPage`, `filterProducts` |
-| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | `AddToCart`, `CartCount`, `CartView`, `CartLine` |
+| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | `AddToCart`, `CartCount`, `CartView`, `CartLine`, `ClearCart` |
 | `addItem` | `features/cart/cartStore.ts` | Action. Adds a product with the given quantity. If it is already in the cart, the quantity increases and the line gets the newest price. | – | `AddToCart` |
 | `updateQuantity` | `features/cart/cartStore.ts` | Action. Sets the quantity of one line, never below 1. | – | `CartLine` |
 | `removeItem` | `features/cart/cartStore.ts` | Action. Removes one line. | – | `handleRemove` |
-| `clearCart` | `features/cart/cartStore.ts` | Action. Empties the cart. | – | – (from #16) |
+| `clearCart` | `features/cart/cartStore.ts` | Action. Empties the cart. | – | `ClearCart` |
 | `getCartCount` | `features/cart/cartStore.ts` | Number of products in the cart, counting quantities. | – | `CartCount`, `CartView` |
 | `getCartTotal` | `features/cart/cartStore.ts` | What the customer pays: `discountedPrice` times quantity, for every line. | – | `CartSummary` |
 | `getCartSavings` | `features/cart/cartStore.ts` | How much the discounts take off: the difference between `price` and `discountedPrice` times quantity, for every line. | – | `CartSummary` |
@@ -112,3 +113,5 @@ useCartStore            the cart, saved in localStorage
 | `handleRemove` | `features/cart/CartLine.tsx` | Private. Runs on click: removes the line, shows the toast and calls `onRemove`, so `CartView` can move the focus. | `removeItem`, `showCartToast`, `focusHeading` (as `onRemove`) | `CartLine` |
 | `focusHeading` | `features/cart/CartView.tsx` | Private. Moves keyboard focus to the "Your cart" heading after a line is removed, without scrolling. | `useRef` | `handleRemove` (as `onRemove`) |
 | `CartSummary` | `features/cart/CartSummary.tsx` | Subtotal at original prices, discounts (hidden when there are none), free shipping, total and the Checkout link. | `getCartTotal`, `getCartSavings`, `formatPrice`, `next/link` | `CartView` |
+| `CheckoutSuccessPage` | `app/checkout/success/page.tsx` | Server component for `/checkout/success`. Confirms the order with a check mark, the order number (the same for everyone, because no real order is placed) and a link back to the shop. | `ClearCart`, `CheckIcon`, `next/link` | Next.js (route `/checkout/success`) |
+| `ClearCart` | `features/cart/ClearCart.tsx` | Client component that shows nothing. Empties the cart when the page it sits on opens. | `useEffect`, `useCartStore`, `clearCart` | `CheckoutSuccessPage` |
