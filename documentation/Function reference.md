@@ -29,6 +29,10 @@ RootLayout              html and body for every page, fonts, page title and desc
     │   ├── AddToCart ── QuantitySelector, useCartStore, showCartToast
     │   └── ReviewList ── Rating
     ├── ProductLoading  "/product/<id>" while loading: skeleton with the same columns
+    ├── CartPage        "/cart": the cart page
+    │   └── CartView    loading, empty, or lines with a summary ── useCartStore, getCartCount
+    │       ├── CartLine ── QuantitySelector, handleRemove (removeItem, showCartToast), updateQuantity, formatPrice
+    │       └── CartSummary ── getCartTotal, getCartSavings, formatPrice
     ├── ErrorPage       any page that throws: heading, ErrorMessage ── AlertIcon
     ├── Footer          copyright and course line on every page
     └── Toaster         shows the toasts (sonner)
@@ -69,7 +73,7 @@ useCartStore            the cart, saved in localStorage
 | `generateMetadata` | `app/product/[id]/page.tsx` | Sets the product title as page title; the template in `RootLayout` adds "\| Flamingo Strip". | `loadProduct` | Next.js |
 | `generateStaticParams` | `app/product/[id]/page.tsx` | Returns an empty list: no product pages are built in advance, each is built on its first visit and then cached. This also makes an unknown ID answer with status 404 instead of 200. | – | Next.js |
 | `ProductLoading` | `app/product/[id]/loading.tsx` | Pulsing skeleton with the same columns as the product page. Hidden from screen readers; a status text says "Loading product..." instead. | – | Next.js (loading UI for `/product/<id>`) |
-| `QuantitySelector` | `features/products/QuantitySelector.tsx` | Client component. Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it. The parent owns the number (`quantity`) and gets the new one through `onChange`. | – | `AddToCart` (later the cart page) |
+| `QuantitySelector` | `features/products/QuantitySelector.tsx` | Client component. Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it. The parent owns the number (`quantity`) and gets the new one through `onChange`. | – | `AddToCart`, `CartLine` |
 | `ReviewList` | `features/products/ReviewList.tsx` | Reviews with name, rating and text in a grid (1 column, 2 from 640px, 3 from 1024px), or "No reviews yet." Pink outline and glow like the header in Strip, a plain line in Office. | `Rating` | `ProductPage` |
 | `DiscountBadge` | `components/ui/DiscountBadge.tsx` | Star-shaped sale sticker with the discount in percent, for example "−15%", tilted 15° counter-clockwise. The star is a CSS `clip-path` from the Figma sticker. A drop shadow sits on a wrapper, because `clip-path` would cut a shadow on the star itself. | – | `ProductCard`, `ProductPage` |
 | `Rating` | `components/ui/Rating.tsx` | Stars rounded to the nearest whole star plus the exact rating, or "No ratings yet" for 0. Screen readers hear "Rated 4.6 out of 5". | – | `ProductCard`, `ProductPage`, `ReviewList` |
@@ -88,17 +92,23 @@ useCartStore            the cart, saved in localStorage
 | `ApiError` | `lib/api.ts` | Error class with a `status`, so pages can tell "not found" (404) from other failures. | – | `request`, `loadProduct` |
 | `getProducts` | `lib/api.ts` | Fetches all products (`GET /online-shop`) and returns the `data` list. | `request`, `ProductsResponse` | `Home` |
 | `getProduct` | `lib/api.ts` | Fetches one product by id (`GET /online-shop/<id>`) and returns it. Throws `ApiError` with status 404 if it does not exist. | `request`, `ProductResponse` | `loadProduct` |
-| `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | `ProductCard`, `SearchHit`, `ProductPage` (later the cart) |
+| `formatPrice` | `lib/price.ts` | Formats an amount as US dollars, for example `$2,079.99`. | `Intl.NumberFormat` | `ProductCard`, `SearchHit`, `ProductPage`, `CartLine`, `CartSummary` |
 | `getDiscountPercent` | `lib/price.ts` | Whole-number discount in percent from `price` and `discountedPrice`; 0 when not on sale or the price is invalid. | – | `ProductCard`, `SearchHit`, `ProductPage`, `filterProducts` |
-| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | `AddToCart`, `CartCount` |
+| `useCartStore` | `features/cart/cartStore.ts` | Zustand store with the cart lines (`items`), saved in `localStorage` (`cart`) by `persist`. Its four actions are the next four rows. | `create`, `persist` (Zustand) | `AddToCart`, `CartCount`, `CartView`, `CartLine` |
 | `addItem` | `features/cart/cartStore.ts` | Action. Adds a product with the given quantity. If it is already in the cart, the quantity increases and the line gets the newest price. | – | `AddToCart` |
-| `updateQuantity` | `features/cart/cartStore.ts` | Action. Sets the quantity of one line, never below 1. | – | – (from #15) |
-| `removeItem` | `features/cart/cartStore.ts` | Action. Removes one line. | – | – (from #15) |
+| `updateQuantity` | `features/cart/cartStore.ts` | Action. Sets the quantity of one line, never below 1. | – | `CartLine` |
+| `removeItem` | `features/cart/cartStore.ts` | Action. Removes one line. | – | `handleRemove` |
 | `clearCart` | `features/cart/cartStore.ts` | Action. Empties the cart. | – | – (from #16) |
-| `getCartCount` | `features/cart/cartStore.ts` | Number of products in the cart, counting quantities. | – | `CartCount` |
-| `getCartTotal` | `features/cart/cartStore.ts` | What the customer pays: `discountedPrice` times quantity, for every line. | – | – (from #15) |
-| `getCartSavings` | `features/cart/cartStore.ts` | How much the discounts take off: the difference between `price` and `discountedPrice` times quantity, for every line. | – | – (from #15) |
+| `getCartCount` | `features/cart/cartStore.ts` | Number of products in the cart, counting quantities. | – | `CartCount`, `CartView` |
+| `getCartTotal` | `features/cart/cartStore.ts` | What the customer pays: `discountedPrice` times quantity, for every line. | – | `CartSummary` |
+| `getCartSavings` | `features/cart/cartStore.ts` | How much the discounts take off: the difference between `price` and `discountedPrice` times quantity, for every line. | – | `CartSummary` |
 | `AddToCart` | `features/cart/AddToCart.tsx` | Client component. Quantity and the "Add to cart" button on the product page. Owns the chosen quantity, which stays after adding. | `useState`, `useCartStore`, `handleAdd`, `QuantitySelector` | `ProductPage` |
 | `handleAdd` | `features/cart/AddToCart.tsx` | Private. Runs on click: adds the chosen quantity to the cart and shows the toast. | `addItem`, `showCartToast` | `AddToCart` |
 | `CartCount` | `features/cart/CartCount.tsx` | Client component. Number on the cart icon, hidden when the cart is empty. Screen readers hear "Cart 4". | `useCartStore`, `getCartCount` | `Header` |
-| `showCartToast` | `features/cart/cartToast.tsx` | The one function behind every toast. Names the product and says "added to cart" (green, with a "View cart" link) or "removed from cart" (red). Colours come from the design tokens, so it follows Strip and Office mode. | `toast` (sonner), `next/link` | `handleAdd` (removal from #15) |
+| `showCartToast` | `features/cart/cartToast.tsx` | The one function behind every toast. Names the product and says "added to cart" (green, with a "View cart" link) or "removed from cart" (red). Colours come from the design tokens, so it follows Strip and Office mode. | `toast` (sonner), `next/link` | `handleAdd`, `handleRemove` |
+| `CartPage` | `app/cart/page.tsx` | Server component for `/cart`. Sets the page title and the page width. | `CartView` | Next.js (route `/cart`) |
+| `CartView` | `features/cart/CartView.tsx` | Client component. Heading and item count, then "Loading your cart...", "Your cart is empty." or the lines with the summary. The server cannot read `localStorage`, so it always sends the loading text. "Keep shopping" shows in both the empty and the full cart. | `useCartStore`, `useSyncExternalStore`, `getCartCount`, `focusHeading`, `CartLine`, `CartSummary`, `next/link` | `CartPage` |
+| `CartLine` | `features/cart/CartLine.tsx` | One product in the cart: image, title, price (with the original struck through on sale), quantity, line total and Remove. The total and Remove get their own row on mobile. | `useCartStore`, `updateQuantity`, `handleRemove`, `QuantitySelector`, `formatPrice`, `next/image` | `CartView` |
+| `handleRemove` | `features/cart/CartLine.tsx` | Private. Runs on click: removes the line, shows the toast and calls `onRemove`, so `CartView` can move the focus. | `removeItem`, `showCartToast`, `focusHeading` (as `onRemove`) | `CartLine` |
+| `focusHeading` | `features/cart/CartView.tsx` | Private. Moves keyboard focus to the "Your cart" heading after a line is removed, without scrolling. | `useRef` | `handleRemove` (as `onRemove`) |
+| `CartSummary` | `features/cart/CartSummary.tsx` | Subtotal at original prices, discounts (hidden when there are none), free shipping, total and the Checkout link. | `getCartTotal`, `getCartSavings`, `formatPrice`, `next/link` | `CartView` |
