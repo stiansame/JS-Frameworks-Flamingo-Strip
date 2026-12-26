@@ -59,6 +59,14 @@
   /* Sale sticker. Same in both modes; strong enough to lift it off light photos. */
   --drop-shadow-sticker: 0 3px 4px rgb(0 0 0 / 0.45);
 
+  /* Hero line-up: the wall with the height chart, its lines and the spotlight. */
+  --color-wall: #40304f;
+  --color-on-wall: #c4b0e0;
+  --color-spotlight: #f0e0ff;
+
+  /* Neon sign glow on the hero title. Strip only. */
+  --text-shadow-neon: 0 0 4px #ff2e88, 0 0 14px #ff2e88, 0 0 34px #ff2e88;
+
   /* Midnight Markdown banner. Not overridden in Office: deals keep their colour. */
   --color-deal-start: #ff2e88;
   --color-deal-mid: #ff8a3d;
@@ -75,6 +83,8 @@
   --text-*: initial;
   --text-display: 4.5rem;
   --text-display--line-height: 1;
+  --text-hero: 3rem;
+  --text-hero--line-height: 1.05;
   --text-h1: 2.125rem;
   --text-h1--line-height: 1.05;
   --text-h2: 1.75rem;
@@ -113,6 +123,9 @@
     --color-ok: #15803d;
     --color-err: #b91c1c;
     --color-glow: #ff2e8800;
+    --color-wall: #e8ebef;
+    --color-on-wall: #5c6470;
+    --color-spotlight: #ffffff;
     --shadow-lift: 0 10px 24px rgb(17 20 24 / 0.2);
 
     --font-brand: var(--font-inter);

@@ -62,13 +62,15 @@ export function ContactForm() {
   }
 
   return (
-    <div className="page-container py-6">
+    <section aria-labelledby="contact-title" className="page-container py-6">
       <form
         noValidate
         onSubmit={handleSubmit(onSubmit)}
         className="mx-auto flex max-w-120 flex-col gap-4"
       >
-        <h1 className="font-heading text-h2">Talk to the manager</h1>
+        <h1 id="contact-title" className="font-heading text-h2">
+          Talk to the manager
+        </h1>
         <p hidden>
           <label>
             Leave this empty: <input {...register("bot-field")} />
@@ -127,6 +129,6 @@ export function ContactForm() {
           </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 }
