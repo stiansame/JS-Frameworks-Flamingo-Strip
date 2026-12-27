@@ -5,7 +5,6 @@ import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { NavLinks, type NavLink } from "@/components/ui/NavLinks";
 
 // Hamburger button and drop-down panel, mobile only. The panel sits under the header.
-// z-20 keeps it above the search field and the hero on the home page.
 export function MobileMenu({ links }: { links: readonly NavLink[] }) {
   const [open, setOpen] = useState(false);
 
@@ -33,7 +32,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full z-20 border-b-2 border-primary bg-surface px-4"
+          className="absolute inset-x-0 top-full border-b-2 border-primary bg-surface px-4"
         >
           <NavLinks
             links={links}

@@ -80,6 +80,7 @@ function Placard({ product, active }: SlideProps) {
 
 // The hero on the home page: a police line-up of the given products, one at a time in the spotlight.
 // Changes every 5 seconds, unless paused, hovered, focused with the keyboard or reduced motion is on.
+// isolate keeps the z-index of the arrows inside the hero, so they never cover the search results.
 export function HeroCarousel({ products }: { products: Product[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -116,7 +117,7 @@ export function HeroCarousel({ products }: { products: Product[] }) {
     <section
       aria-label="Top rated products"
       aria-roledescription="carousel"
-      className="relative mb-6 touch-pan-y overflow-hidden rounded-lg border border-line bg-surface"
+      className="relative isolate mb-6 touch-pan-y overflow-hidden rounded-lg border border-line bg-surface"
       onPointerEnter={() => setHeld(true)}
       // Keyboard focus still holds the carousel when the mouse leaves.
       onPointerLeave={(event) =>
