@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { SuccessMessage } from "@/components/ui/SuccessMessage";
 import { ClearCart } from "@/features/cart/ClearCart";
 
-export const metadata: Metadata = { title: "Order confirmed" };
+export const metadata: Metadata = {
+  title: "Order confirmed",
+  description: "Your order is confirmed.",
+};
 
 // "/checkout/success": thanks the customer and empties the cart.
 // The order number is the same for everyone, because no real order is placed.

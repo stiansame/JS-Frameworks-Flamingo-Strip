@@ -36,8 +36,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/product/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const { title } = await loadProduct(id);
-  return { title };
+  const { title, description } = await loadProduct(id);
+  return { title, description };
 }
 
 // "/product/<id>": one product with image, price, quantity and reviews.

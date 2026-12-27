@@ -13,9 +13,10 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+// Stays at the top while the page scrolls. z-20 keeps it above the search field and the hero.
 export function Header() {
   return (
-    <header className="relative border-b-2 border-primary bg-bg shadow-glow">
+    <header className="sticky top-0 z-20 border-b-2 border-primary bg-bg shadow-glow">
       <div className="page-container flex h-16 items-center gap-2 md:h-17 md:gap-6">
         <MobileMenu links={NAV_LINKS} />
 
