@@ -6,12 +6,23 @@ const usd = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
-/** Formats an amount as US dollars, for example 2079.99 → "$2,079.99". */
+/**
+ * Formats an amount as US dollars.
+ *
+ * @param amount - The amount in dollars, for example 2079.99.
+ * @returns The text to show, for example "$2,079.99".
+ */
 export function formatPrice(amount: number): string {
   return usd.format(amount);
 }
 
-/** Whole-number discount in percent. Returns 0 when the product is not on sale. */
+/**
+ * Calculates the discount in percent.
+ *
+ * @param price - The original price.
+ * @param discountedPrice - The price the customer pays.
+ * @returns A whole number, or 0 when the product is not on sale or the price is invalid.
+ */
 export function getDiscountPercent(
   price: number,
   discountedPrice: number,

@@ -1,4 +1,4 @@
-// Shown while a product page loads. Same columns as the page, so nothing jumps when it arrives.
+/** Shown while a product page loads. Same columns as the page, so nothing jumps when it arrives. */
 export default function ProductLoading() {
   return (
     <div className="page-container py-6">

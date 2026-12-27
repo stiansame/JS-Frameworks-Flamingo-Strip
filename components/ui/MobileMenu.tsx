@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { NavLinks, type NavLink } from "@/components/ui/NavLinks";
 
-// Hamburger button and drop-down panel, mobile only. The panel sits under the header.
+/** Hamburger button and drop-down panel, mobile only. The panel sits under the header. */
 export function MobileMenu({ links }: { links: readonly NavLink[] }) {
   const [open, setOpen] = useState(false);
 
   // While the menu is open, any click closes it: a menu link, the logo, the cart or outside.
   useEffect(() => {
     if (!open) return;
+    /** Closes the menu. */
     const close = () => setOpen(false);
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);

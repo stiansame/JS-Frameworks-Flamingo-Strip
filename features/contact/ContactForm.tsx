@@ -17,13 +17,15 @@ const FIELDS = [
   { name: "message", label: "Message" },
 ] as const;
 
-// The Send button disappears with the form, so keyboard focus moves to the success heading.
+/** Moves keyboard focus to the success heading, because the Send button disappears with the form. */
 function focusHeading(heading: HTMLHeadingElement | null) {
   heading?.focus();
 }
 
-// The contact form, replaced by a success message once the message is sent.
-// contactSchema holds the rules. Errors show after the first attempt to send.
+/**
+ * The contact form, replaced by a success message once the message is sent.
+ * `contactSchema` holds the rules. Errors show after the first attempt to send.
+ */
 export function ContactForm() {
   const {
     register,
@@ -33,9 +35,10 @@ export function ContactForm() {
     formState: { errors, isSubmitted, isSubmitting, isSubmitSuccessful },
   } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
 
-  // Only runs when every field is valid. Netlify Forms knows the form from public/__forms.html.
+  /** Sends the message, or shows an error if that fails. Only runs when every field is valid. */
   async function onSubmit(values: ContactValues) {
     try {
+      // Netlify Forms knows the form from public/__forms.html.
       const response = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },

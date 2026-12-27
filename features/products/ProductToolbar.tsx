@@ -7,8 +7,10 @@ import {
   type ListOptions,
 } from "@/features/products/listOptions";
 
-// Filter and sort buttons next to the search field. Every option is a link to the same page
-// with that option changed, so the choice ends up in the URL.
+/**
+ * Filter and sort buttons next to the search field. Every option is a link to the same page
+ * with that option changed, so the choice ends up in the URL.
+ */
 export function ProductToolbar({ options }: { options: ListOptions }) {
   return (
     <>

@@ -5,8 +5,10 @@ import { showCartToast } from "@/features/cart/cartToast";
 import { QuantitySelector } from "@/features/products/QuantitySelector";
 import { formatPrice } from "@/lib/price";
 
-// One product in the cart: image, title, price, quantity, line total and Remove.
-// On mobile the total and Remove get their own row below.
+/**
+ * One product in the cart: image, title, price, quantity, line total and Remove.
+ * On mobile the total and Remove get their own row below.
+ */
 export function CartLine({
   item,
   onRemove,
@@ -18,6 +20,7 @@ export function CartLine({
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
 
+  /** Removes the line, shows the toast and lets the parent move the focus. */
   function handleRemove() {
     removeItem(id);
     showCartToast(title, "removed");

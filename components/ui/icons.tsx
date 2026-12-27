@@ -2,8 +2,10 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-// Shared frame for every icon: 24px grid, stroke 2, colour from currentColor.
-// Icons are decorative. The button or link around them carries the accessible name.
+/**
+ * Shared frame for every icon: 24px grid, stroke 2, colour from `currentColor`.
+ * Icons are decorative. The button or link around them carries the accessible name.
+ */
 function Icon({ children, ...props }: IconProps) {
   return (
     <svg
@@ -21,6 +23,7 @@ function Icon({ children, ...props }: IconProps) {
   );
 }
 
+/** Shopping cart. */
 export function CartIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -31,6 +34,7 @@ export function CartIcon(props: IconProps) {
   );
 }
 
+/** Three lines, for a closed menu. */
 export function MenuIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -39,6 +43,7 @@ export function MenuIcon(props: IconProps) {
   );
 }
 
+/** A cross, for an open menu. */
 export function CloseIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -47,6 +52,7 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+/** A computer screen, for Office mode. */
 export function ComputerIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -56,6 +62,7 @@ export function ComputerIcon(props: IconProps) {
   );
 }
 
+/** A flamingo, for Strip mode. */
 export function FlamingoIcon(props: IconProps) {
   return (
     <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -68,6 +75,7 @@ export function FlamingoIcon(props: IconProps) {
   );
 }
 
+/** An exclamation mark in a circle. */
 export function AlertIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -77,6 +85,7 @@ export function AlertIcon(props: IconProps) {
   );
 }
 
+/** A magnifying glass. */
 export function SearchIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -86,6 +95,7 @@ export function SearchIcon(props: IconProps) {
   );
 }
 
+/** A funnel. */
 export function FilterIcon(props: IconProps) {
   return (
     <Icon strokeLinejoin="round" {...props}>
@@ -94,6 +104,7 @@ export function FilterIcon(props: IconProps) {
   );
 }
 
+/** An arrow up and an arrow down. */
 export function SortIcon(props: IconProps) {
   return (
     <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -102,7 +113,7 @@ export function SortIcon(props: IconProps) {
   );
 }
 
-/** Points right. Add rotate-180 for left. */
+/** An arrowhead pointing right. Add `rotate-180` for left. */
 export function ChevronIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -111,6 +122,7 @@ export function ChevronIcon(props: IconProps) {
   );
 }
 
+/** Two upright bars. */
 export function PauseIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -119,6 +131,7 @@ export function PauseIcon(props: IconProps) {
   );
 }
 
+/** A triangle pointing right. */
 export function PlayIcon(props: IconProps) {
   return (
     <Icon strokeLinejoin="round" {...props}>
@@ -127,6 +140,7 @@ export function PlayIcon(props: IconProps) {
   );
 }
 
+/** A check mark. */
 export function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>

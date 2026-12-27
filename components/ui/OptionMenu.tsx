@@ -14,9 +14,11 @@ type OptionMenuProps = {
   options: MenuOption[];
 };
 
-// Icon button that opens a menu of links. Uses the HTML popover, so the browser handles
-// opening, closing on Escape or a click outside, and aria-expanded. No client JavaScript.
-// CSS anchor positioning places the menu under the button, right-aligned.
+/**
+ * Icon button that opens a menu of links. Uses the HTML popover, so the browser handles
+ * opening, closing on Escape or a click outside, and `aria-expanded`. No client JavaScript.
+ * CSS anchor positioning places the menu under the button, right-aligned.
+ */
 export function OptionMenu({ id, label, icon, options }: OptionMenuProps) {
   const anchor = `--${id}`;
 

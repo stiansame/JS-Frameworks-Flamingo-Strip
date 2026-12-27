@@ -15,7 +15,7 @@ type NavLinksProps = {
   linkClassName?: string;
 };
 
-// The list itself. current is the href of the page we are on, or null while unknown.
+/** The list itself. `current` is the href of the page we are on, or `null` while unknown. */
 function LinkList({
   links,
   className,
@@ -39,7 +39,7 @@ function LinkList({
   );
 }
 
-// Finds the current link from the URL. "/" and "/?deals=1" share a path, so the query decides.
+/** Finds the current link from the URL. `/` and `/?deals=1` share a path, so the query decides. */
 function CurrentLinkList(props: NavLinksProps) {
   const pathname = usePathname();
   const showDeals = useSearchParams().get("deals") === "1";
@@ -47,8 +47,10 @@ function CurrentLinkList(props: NavLinksProps) {
   return <LinkList {...props} current={current} />;
 }
 
-// Menu links with the current page marked. Shared by Header and MobileMenu.
-// useSearchParams needs Suspense; until the URL is read, the same links show unmarked.
+/**
+ * Menu links with the current page marked. Shared by `Header` and `MobileMenu`.
+ * `useSearchParams` needs Suspense; until the URL is read, the same links show unmarked.
+ */
 export function NavLinks(props: NavLinksProps) {
   return (
     <Suspense fallback={<LinkList {...props} current={null} />}>

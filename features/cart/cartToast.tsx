@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { toast } from "sonner";
 
-/** The one toast in the shop: says which product was added to or removed from the cart. */
+/**
+ * Shows the one toast in the shop: which product was added to or removed from the cart.
+ *
+ * @param title - The product title.
+ * @param action - What happened. Only "added" gets a link to the cart.
+ */
 export function showCartToast(title: string, action: "added" | "removed") {
   const added = action === "added";
   const show = added ? toast.success : toast.error;

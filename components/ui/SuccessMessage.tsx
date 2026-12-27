@@ -8,8 +8,10 @@ type SuccessMessageProps = {
   headingRef?: Ref<HTMLHeadingElement>;
 };
 
-// Full-page confirmation: check mark, heading, text and a link back to the shop.
-// headingRef lets a client component move keyboard focus to the heading.
+/**
+ * Full-page confirmation: check mark, heading, text and a link back to the shop.
+ * `headingRef` lets a client component move keyboard focus to the heading.
+ */
 export function SuccessMessage({
   title,
   children,

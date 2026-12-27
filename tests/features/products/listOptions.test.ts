@@ -37,6 +37,7 @@ const defaults: ListOptions = {
   tag: null,
 };
 
+/** The product titles, to compare order and content. */
 const titles = (list: Product[]) => list.map((p) => p.title);
 
 describe("parseListOptions", () => {

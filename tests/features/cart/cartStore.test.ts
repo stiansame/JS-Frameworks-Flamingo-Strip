@@ -30,7 +30,9 @@ const bag = makeProduct({ title: "Red bag", price: 760, discountedPrice: 760 });
 
 const { addItem, updateQuantity, removeItem, clearCart } =
   useCartStore.getState();
+/** The cart lines as they are now. */
 const items = () => useCartStore.getState().items;
+/** The cart lines as `[id, quantity]`, which is easier to compare. */
 const lines = () => items().map(({ id, quantity }) => [id, quantity]);
 
 beforeEach(() => clearCart());

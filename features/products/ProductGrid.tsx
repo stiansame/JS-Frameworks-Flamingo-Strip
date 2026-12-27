@@ -4,6 +4,7 @@ import type { Product } from "@/lib/types";
 // 2 columns on mobile, 3 from 640px, 4 from 1024px. 16px gap.
 const GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4";
 
+/** The products as cards in a grid. */
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <ul className={GRID}>
@@ -16,7 +17,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
   );
 }
 
-// Placeholder cards while products load.
+/** Placeholder cards while products load. */
 export function ProductGridSkeleton() {
   return (
     <>

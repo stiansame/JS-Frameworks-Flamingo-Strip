@@ -11,8 +11,10 @@ type ErrorScreenProps = {
   retry?: () => void;
 };
 
-// Full-page error with a police photo of the flamingo, shared by the 404 page and the error page.
-// With retry it also shows "Try again", and the flamingo is upside down.
+/**
+ * Full-page error with a police photo of the flamingo, shared by the 404 page and the error page.
+ * With `retry` it also shows "Try again", and the flamingo is upside down.
+ */
 export function ErrorScreen({
   code,
   title,

@@ -6,8 +6,7 @@ import { WasPrice } from "@/components/ui/WasPrice";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
-// One product in the grid. The whole card links to the product page.
-// The image has an empty alt: the title already names the link, so screen readers would hear it twice.
+/** One product in the grid. The whole card links to the product page. */
 export function ProductCard({ product }: { product: Product }) {
   const { id, title, image, price, discountedPrice, rating } = product;
   const discount = getDiscountPercent(price, discountedPrice);
@@ -21,6 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="overflow-hidden office:border-b office:border-line">
         <Image
           src={image.url}
+          // Empty, because the title already names the link. Screen readers would hear it twice.
           alt=""
           width={400}
           height={400}

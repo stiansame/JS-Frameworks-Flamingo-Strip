@@ -6,7 +6,7 @@ import {
 } from "@/features/cart/cartStore";
 import { formatPrice } from "@/lib/price";
 
-// Prices for the whole cart and the way to checkout. Only shown when the cart has items.
+/** Prices for the whole cart and the way to checkout. Only shown when the cart has items. */
 export function CartSummary({ items }: { items: CartItem[] }) {
   const total = getCartTotal(items);
   const savings = getCartSavings(items);

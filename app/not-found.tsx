@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "This page does not exist.",
 };
 
-// Shown with status 404 for unknown addresses and unknown product IDs.
+/** Shown with status 404 for unknown addresses and unknown product IDs. */
 export default function NotFound() {
   return (
     <ErrorScreen code="404" title="This deal doesn't exist.">

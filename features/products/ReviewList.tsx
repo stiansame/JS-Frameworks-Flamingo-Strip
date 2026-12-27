@@ -1,8 +1,11 @@
 import { Rating } from "@/components/ui/Rating";
 import type { Review } from "@/lib/types";
 
-// Customer reviews with name, rating and text, or a message when there are none.
-// 1 column on mobile, 2 from 640px, 3 from 1024px. Pink outline and glow like the header, a plain line in Office.
+/**
+ * Customer reviews with name, rating and text, or a message when there are none.
+ * 1 column on mobile, 2 from 640px, 3 from 1024px.
+ * Pink outline and glow like the header, a plain line in Office.
+ */
 export function ReviewList({ reviews }: { reviews: Review[] }) {
   if (reviews.length === 0) {
     return <p className="text-ink-muted">No reviews yet.</p>;
