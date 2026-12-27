@@ -18,10 +18,15 @@ type HomeProps = {
   searchParams: Promise<SearchParams>;
 };
 
-// "/" shows every product. Filters and sorting come from the URL: "/?deals=1" (Deals in the menu
-// and the On sale filter) shows only discounted products, "?rating=4" only top rated, "?tag=perfume"
-// (the category link on a product page) one category, "?sort=…" the order.
-// The hero shows products rated 5, and only while no filter is active.
+/**
+ * `/`: the home page, with search, hero, banner and the product grid.
+ *
+ * Filters and sorting come from the URL: `/?deals=1` (Deals in the menu and the On sale filter) shows
+ * only discounted products, `?rating=4` only top rated, `?tag=perfume` (the category link on a product
+ * page) one category, `?sort=…` the order.
+ *
+ * The hero shows products rated 5, and only while no filter is active.
+ */
 export default async function Home({ searchParams }: HomeProps) {
   const [params, products] = await Promise.all([searchParams, getProducts()]);
   const options = parseListOptions(params);

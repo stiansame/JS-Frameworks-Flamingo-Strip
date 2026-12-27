@@ -3,12 +3,14 @@
 import { useTheme } from "next-themes";
 import { ComputerIcon, FlamingoIcon } from "@/components/ui/icons";
 
-//Strip shows the computer (go to Office), Office shows the flamingo (go back to Strip).
-//CSS picks icon and label with office:, so server and client render the same HTML.
-
+/**
+ * Button that switches between Strip and Office mode.
+ * Strip shows the computer (go to Office), Office shows the flamingo (go back to Strip).
+ */
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
+  // CSS picks icon and label with office:, so server and client render the same HTML.
   return (
     <button
       type="button"

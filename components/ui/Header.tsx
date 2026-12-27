@@ -13,8 +13,9 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-// Stays at the top while the page scrolls. z-20 keeps it above the search field and the hero.
+/** The top of every page: logo, menu, mode toggle and cart link. Stays in place while the page scrolls. */
 export function Header() {
+  // z-20 keeps it above the search field and the hero.
   return (
     <header className="sticky top-0 z-20 border-b-2 border-primary bg-bg shadow-glow">
       <div className="page-container flex h-16 items-center gap-2 md:h-17 md:gap-6">

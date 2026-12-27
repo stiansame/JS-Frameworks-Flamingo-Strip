@@ -1,3 +1,4 @@
+/** The bottom of every page: copyright year, name and course. */
 export function Footer() {
   return (
     <footer className="border-t border-line text-small text-ink-muted">

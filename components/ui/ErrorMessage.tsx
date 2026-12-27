@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AlertIcon } from "@/components/ui/icons";
 
-// Error box for failed requests. role="alert" makes screen readers announce it at once.
+/** Error box for failed requests. `role="alert"` makes screen readers announce it at once. */
 export function ErrorMessage({ children }: { children: ReactNode }) {
   return (
     <div

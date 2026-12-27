@@ -9,9 +9,11 @@ import { searchProducts, splitMatch } from "@/features/search/search";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
-// Live search on the home page. Filters the products the page already has, on every keystroke.
-// The results box is always in the DOM, so screen readers announce its status line when it changes.
-// With an empty field, or after Escape or a click outside, it is visually hidden.
+/**
+ * Live search on the home page. Filters the products the page already has, on every keystroke.
+ * The results box is always in the DOM, so screen readers announce its status line when it changes.
+ * With an empty field, or after Escape or a click outside, it is visually hidden.
+ */
 export function ProductSearch({ products }: { products: Product[] }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -30,6 +32,7 @@ export function ProductSearch({ products }: { products: Product[] }) {
   useEffect(() => {
     if (!open) return;
 
+    /** Closes the box, unless the click or tap was inside the search. */
     function handlePointerDown(event: PointerEvent) {
       if (
         event.target instanceof Node &&
@@ -107,8 +110,10 @@ export function ProductSearch({ products }: { products: Product[] }) {
   );
 }
 
-// One hit: thumbnail, title with the match in <mark>, price, and for discounted products
-// the original price struck through (plus a sale pill from 640px). Links to the product page.
+/**
+ * One hit: thumbnail, title with the match in `<mark>`, price, and for discounted products
+ * the original price struck through (plus a sale pill from 640px). Links to the product page.
+ */
 function SearchHit({ product, term }: { product: Product; term: string }) {
   const { id, title, image, price, discountedPrice } = product;
   const parts = splitMatch(title, term);

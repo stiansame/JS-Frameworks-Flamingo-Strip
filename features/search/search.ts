@@ -1,6 +1,12 @@
 import type { Product } from "@/lib/types";
 
-/** Products whose title or one of whose tags contains the query, ignoring case. An empty query gives no hits. */
+/**
+ * Finds the products whose title or one of whose tags contains the query, ignoring case.
+ *
+ * @param products - The products to search in.
+ * @param query - What the user typed. Spaces around it are ignored.
+ * @returns The hits, or an empty list for an empty query.
+ */
 export function searchProducts(products: Product[], query: string): Product[] {
   const needle = query.trim().toLowerCase();
   if (!needle) return [];
@@ -12,7 +18,13 @@ export function searchProducts(products: Product[], query: string): Product[] {
   );
 }
 
-/** Splits text around the first match of the query, so the match can go in <mark>. Returns null when the text does not contain it. */
+/**
+ * Splits a text around the first match of the query, so the match can go in `<mark>`.
+ *
+ * @param text - The text to split, for example a product title.
+ * @param query - What the user typed. Case and spaces around it are ignored.
+ * @returns The text before, in and after the match, or `null` when there is no match.
+ */
 export function splitMatch(
   text: string,
   query: string,

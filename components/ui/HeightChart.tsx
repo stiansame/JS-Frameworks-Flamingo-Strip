@@ -1,7 +1,9 @@
 const HEIGHTS = ["7'0", "6'0", "5'0", "4'0", "3'0"];
 
-// The police line-up wall with height lines, behind the hero and the flamingo on the error pages.
-// Fills its parent, which must be relative and isolate.
+/**
+ * The police line-up wall with height lines, behind the hero and the flamingo on the error pages.
+ * Fills its parent, which must be `relative` and `isolate`.
+ */
 export function HeightChart() {
   return (
     <div

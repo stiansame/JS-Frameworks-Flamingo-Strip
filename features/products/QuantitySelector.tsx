@@ -3,8 +3,10 @@
 const BUTTON =
   "size-11 rounded-lg text-body font-bold text-link disabled:cursor-not-allowed disabled:text-ink-muted disabled:opacity-50";
 
-// Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it.
-// The number belongs to the parent, which needs it to update the cart.
+/**
+ * Minus, number and plus. Minus is disabled at 1, so the quantity never goes below it.
+ * The number belongs to the parent, which needs it to update the cart.
+ */
 export function QuantitySelector({
   quantity,
   onChange,

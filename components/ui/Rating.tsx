@@ -1,4 +1,4 @@
-// Stars rounded to the nearest whole star, plus the exact rating.
+/** Stars rounded to the nearest whole star plus the exact rating, or "No ratings yet" for 0. */
 export function Rating({ value }: { value: number }) {
   if (value <= 0) {
     return <p className="text-small text-ink-muted">No ratings yet</p>;

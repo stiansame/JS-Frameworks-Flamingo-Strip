@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Review your cart and check out.",
 };
 
-// "/cart": the cart itself is only in the browser, so CartView does the rest.
+/** `/cart`: the cart itself is only in the browser, so `CartView` does the rest. */
 export default function CartPage() {
   return (
     <div className="page-container py-6">

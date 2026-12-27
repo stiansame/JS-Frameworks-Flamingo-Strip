@@ -21,7 +21,7 @@ const MIN_SWIPE_PX = 40;
 
 type SlideProps = { product: Product; active: boolean };
 
-// One product against the height chart. Grey until it is its turn in the spotlight.
+/** One product against the height chart. Grey until it is its turn in the spotlight. */
 function Suspect({ product, active }: SlideProps) {
   const { id, title, image, price, discountedPrice } = product;
   const discount = getDiscountPercent(price, discountedPrice);
@@ -53,7 +53,10 @@ function Suspect({ product, active }: SlideProps) {
   );
 }
 
-// Title, price and description of one product. inert keeps the hidden ones away from keyboard and screen readers.
+/**
+ * Title, price and description of one product.
+ * `inert` keeps the hidden ones away from keyboard and screen readers.
+ */
 function Placard({ product, active }: SlideProps) {
   const { id, title, description, price, discountedPrice } = product;
 
@@ -78,9 +81,10 @@ function Placard({ product, active }: SlideProps) {
   );
 }
 
-// The hero on the home page: a police line-up of the given products, one at a time in the spotlight.
-// Changes every 5 seconds, unless paused, hovered, focused with the keyboard or reduced motion is on.
-// isolate keeps the z-index of the arrows inside the hero, so they never cover the search results.
+/**
+ * The hero on the home page: a police line-up of the given products, one at a time in the spotlight.
+ * Changes every 5 seconds, unless paused, hovered, focused with the keyboard or reduced motion is on.
+ */
 export function HeroCarousel({ products }: { products: Product[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -97,13 +101,14 @@ export function HeroCarousel({ products }: { products: Product[] }) {
     return () => clearTimeout(timer);
   }, [index, rotating, count]);
 
-  // step is 1 for the next product and -1 for the previous. Goes round at both ends.
+  /** Changes product. `step` is 1 for the next and -1 for the previous. Goes round at both ends. */
   function move(step: number) {
     setIndex((current) => (current + step + count) % count);
   }
 
-  // touch-pan-y leaves vertical scrolling to the browser, so only sideways swipes end up here.
+  /** Changes product after a long enough swipe. Left is next, right is previous. */
   function handlePointerUp(event: PointerEvent) {
+    // touch-pan-y leaves vertical scrolling to the browser, so only sideways swipes end up here.
     if (swipeStart.current === null) return;
     const distance = event.clientX - swipeStart.current;
     swipeStart.current = null;
@@ -117,6 +122,7 @@ export function HeroCarousel({ products }: { products: Product[] }) {
     <section
       aria-label="Top rated products"
       aria-roledescription="carousel"
+      // isolate keeps the z-index of the arrows inside the hero, so they never cover the search results.
       className="relative isolate mb-6 touch-pan-y overflow-hidden rounded-lg border border-line bg-surface"
       onPointerEnter={() => setHeld(true)}
       // Keyboard focus still holds the carousel when the mouse leaves.

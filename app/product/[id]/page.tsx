@@ -11,17 +11,24 @@ import { ApiError, getProduct } from "@/lib/api";
 import { formatPrice, getDiscountPercent } from "@/lib/price";
 import type { Product } from "@/lib/types";
 
-// No pages are built in advance. Each one is built on its first visit and then cached.
-// Without this, Next streams the skeleton first and an unknown ID answers 200 instead of 404.
+/** Tells Next.js to build no product pages in advance. Each one is built on its first visit and then cached. */
 export function generateStaticParams() {
+  // Without this, Next streams the skeleton first and an unknown ID answers 200 instead of 404.
   return [];
 }
 
-// The API answers 404 for an unknown ID and 400 for one in the wrong format. Both show the 404 page.
+/**
+ * Fetches the product, or shows the 404 page when it does not exist.
+ *
+ * @param id - The product ID from the URL.
+ * @returns The product.
+ * @throws Any other error, which ends up on the error page.
+ */
 async function loadProduct(id: string): Promise<Product> {
   try {
     return await getProduct(id);
   } catch (error) {
+    // The API answers 404 for an unknown ID and 400 for one in the wrong format.
     if (
       error instanceof ApiError &&
       (error.status === 404 || error.status === 400)
@@ -32,6 +39,7 @@ async function loadProduct(id: string): Promise<Product> {
   }
 }
 
+/** Uses the product's title and description as page title and description. */
 export async function generateMetadata({
   params,
 }: PageProps<"/product/[id]">): Promise<Metadata> {
@@ -40,7 +48,7 @@ export async function generateMetadata({
   return { title, description };
 }
 
-// "/product/<id>": one product with image, price, quantity and reviews.
+/** `/product/<id>`: one product with image, price, quantity and reviews. */
 export default async function ProductPage({
   params,
 }: PageProps<"/product/[id]">) {

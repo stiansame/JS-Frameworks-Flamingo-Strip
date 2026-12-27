@@ -14,7 +14,14 @@ export class ApiError extends Error {
   }
 }
 
-/** Fetches a path under the base URL and returns the content of the answer. */
+/**
+ * Fetches a path under the base URL. Every API call goes through here.
+ *
+ * @template T - What the API puts in `data`.
+ * @param path - The part after the base URL, or an empty string for all products.
+ * @returns The content of `data` in the answer.
+ * @throws {ApiError} When the API answers with an error. A network failure is thrown on as it is.
+ */
 async function request<T>(path: string): Promise<T> {
   // Cached for an hour per URL, so the API is called at most once an hour.
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -29,12 +36,23 @@ async function request<T>(path: string): Promise<T> {
   return data;
 }
 
-/** GET /online-shop: all products. */
+/**
+ * Fetches all products (`GET /online-shop`).
+ *
+ * @returns The products in the order the API gives them.
+ * @throws {ApiError} When the API answers with an error.
+ */
 export function getProducts(): Promise<Product[]> {
   return request("");
 }
 
-/** GET /online-shop/<id>: one product. Throws ApiError with status 404 if it does not exist. */
+/**
+ * Fetches one product (`GET /online-shop/<id>`).
+ *
+ * @param id - The product ID from the API.
+ * @returns The product.
+ * @throws {ApiError} When the API answers with an error, with status 404 if the product does not exist.
+ */
 export function getProduct(id: string): Promise<Product> {
   return request(`/${encodeURIComponent(id)}`);
 }

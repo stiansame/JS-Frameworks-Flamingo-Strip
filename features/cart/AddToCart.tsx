@@ -6,11 +6,12 @@ import { showCartToast } from "@/features/cart/cartToast";
 import { QuantitySelector } from "@/features/products/QuantitySelector";
 import type { Product } from "@/lib/types";
 
-// Quantity and button on the product page. Adds the chosen quantity to the cart.
+/** Quantity and button on the product page. Adds the chosen quantity to the cart. */
 export function AddToCart({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const addItem = useCartStore((state) => state.addItem);
 
+  /** Adds the chosen quantity to the cart and shows the toast. */
   function handleAdd() {
     addItem(product, quantity);
     showCartToast(product.title, "added");

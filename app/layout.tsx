@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   description: "Get your goods got at Flamingo Strip",
 };
 
+/** The frame around every page: fonts, header, `<main>`, footer, toasts and Strip or Office mode. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

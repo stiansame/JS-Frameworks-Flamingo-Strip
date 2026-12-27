@@ -9,7 +9,7 @@ const valid = {
   "bot-field": "",
 };
 
-// The error messages for the valid values with some of them replaced.
+/** The error messages for the valid values with some of them replaced. */
 function errorsFor(changes: Partial<typeof valid>) {
   const result = contactSchema.safeParse({ ...valid, ...changes });
   return result.error?.issues.map((issue) => issue.message) ?? [];

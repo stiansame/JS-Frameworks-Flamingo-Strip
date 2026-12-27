@@ -27,7 +27,12 @@ export interface ListOptions {
 /** searchParams as Next.js gives them to a page. */
 export type SearchParams = Record<string, string | string[] | undefined>;
 
-/** Reads sort and filters from the URL. Anything unknown falls back to the default. */
+/**
+ * Reads the sort order and the filters from the URL.
+ *
+ * @param params - `searchParams` from the page.
+ * @returns The options. Anything unknown falls back to the default.
+ */
 export function parseListOptions(params: SearchParams): ListOptions {
   return {
     sort:
@@ -39,7 +44,12 @@ export function parseListOptions(params: SearchParams): ListOptions {
   };
 }
 
-/** The home page URL for the given options. Defaults are left out, so "/" stays "/". */
+/**
+ * Builds the home page URL for the given options.
+ *
+ * @param options - The sort order and the filters the link should give.
+ * @returns The URL. Defaults are left out, so no options gives "/".
+ */
 export function listHref({ sort, onSale, topRated, tag }: ListOptions): string {
   const params = new URLSearchParams();
   if (onSale) params.set("deals", "1");
@@ -51,7 +61,13 @@ export function listHref({ sort, onSale, topRated, tag }: ListOptions): string {
   return query ? `/?${query}` : "/";
 }
 
-/** Keeps the products that pass every active filter. */
+/**
+ * Keeps the products that pass every active filter.
+ *
+ * @param products - The products to filter.
+ * @param options - The active filters. The sort order is not used here.
+ * @returns The products that are left, in the same order.
+ */
 export function filterProducts(
   products: Product[],
   { onSale, topRated, tag }: ListOptions,
@@ -65,7 +81,13 @@ export function filterProducts(
   );
 }
 
-/** Returns a sorted copy. Price is the price the customer pays. "featured" keeps the API order. */
+/**
+ * Sorts the products without changing the given list. Price is the price the customer pays.
+ *
+ * @param products - The products to sort.
+ * @param sort - The sort order. "featured" keeps the API order.
+ * @returns The sorted products.
+ */
 export function sortProducts(products: Product[], sort: SortOption): Product[] {
   switch (sort) {
     case "price-asc":

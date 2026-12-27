@@ -5,8 +5,10 @@ type WasPriceProps = {
   discountedPrice: number;
 };
 
-// The original price struck through. Shows nothing when the product is not on sale.
-// The size comes from the text around it.
+/**
+ * The original price struck through. Shows nothing when the product is not on sale.
+ * The size comes from the text around it.
+ */
 export function WasPrice({ price, discountedPrice }: WasPriceProps) {
   if (getDiscountPercent(price, discountedPrice) === 0) return null;
 

@@ -6,9 +6,10 @@ import { CartLine } from "@/features/cart/CartLine";
 import { getCartCount, useCartStore } from "@/features/cart/cartStore";
 import { CartSummary } from "@/features/cart/CartSummary";
 
+/** Does nothing. `useSyncExternalStore` requires it, but `loaded` has no changes to listen for. */
 const subscribe = () => () => {};
 
-// The whole cart: loading, empty, or lines with a summary.
+/** The whole cart: loading, empty, or lines with a summary. */
 export function CartView() {
   const items = useCartStore((state) => state.items);
   // False on the server, which cannot read localStorage, and true in the browser.
@@ -21,9 +22,9 @@ export function CartView() {
   const count = getCartCount(items);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  // The Remove button disappears with its line, so keyboard focus moves to the heading.
-  // preventScroll keeps the page still for mouse and touch users.
+  /** Moves keyboard focus to the heading, because the Remove button disappears with its line. */
   function focusHeading() {
+    // preventScroll keeps the page still for mouse and touch users.
     headingRef.current?.focus({ preventScroll: true });
   }
 

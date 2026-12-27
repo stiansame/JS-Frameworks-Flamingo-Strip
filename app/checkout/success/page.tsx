@@ -7,8 +7,10 @@ export const metadata: Metadata = {
   description: "Your order is confirmed.",
 };
 
-// "/checkout/success": thanks the customer and empties the cart.
-// The order number is the same for everyone, because no real order is placed.
+/**
+ * `/checkout/success`: thanks the customer and empties the cart.
+ * The order number is the same for everyone, because no real order is placed.
+ */
 export default function CheckoutSuccessPage() {
   return (
     <>
