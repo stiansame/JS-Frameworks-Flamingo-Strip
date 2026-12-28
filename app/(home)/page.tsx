@@ -46,7 +46,12 @@ export default async function Home({ searchParams }: HomeProps) {
       {!options.onSale && <MidnightBanner />}
       <section aria-labelledby="products-title">
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-          <HomeHeading showDeals={options.onSale} tag={options.tag} />
+          {/* Only here, not in the loading UI: both are in the HTML from the server. */}
+          <HomeHeading
+            id="products-title"
+            showDeals={options.onSale}
+            tag={options.tag}
+          />
           <p className="text-small text-ink-muted">{shown.length} products</p>
           {filtered && (
             <Link
