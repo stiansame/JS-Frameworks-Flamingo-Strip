@@ -4,7 +4,7 @@
 
 On 28 December 2026, I tested the [homepage](https://flamingo-strip-js-frameworks.netlify.app/), the [Vanilla Perfume product page](https://flamingo-strip-js-frameworks.netlify.app/product/109566af-c5c2-4f87-86cb-76f36fb8d378) and the [contact page](https://flamingo-strip-js-frameworks.netlify.app/contact) in Strip mode using Chrome with mobile and desktop emulation.
 
-The table shows the median of three Lighthouse and axe-core runs for each metric, page and device profile. WAVE ran once per page and profile. The Nu HTML Checker validated two snapshots separately, each once per page and profile. The first contained the HTML returned by the production server. The second captured the rendered DOM after React loaded the page.
+The table shows the median of three Lighthouse and axe-core runs for each metric, page and device profile. WAVE ran once per page and profile. 
 
 ## Results overview
 
