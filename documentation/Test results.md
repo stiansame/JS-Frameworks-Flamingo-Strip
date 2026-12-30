@@ -10,16 +10,15 @@ The table shows the median of three Lighthouse and axe-core runs for each metric
 
 Lighthouse scores are out of 100 and WAVE AIM scores are out of 10. All other values are counts. The axe-core manual review row counts rules requiring human assessment. Automated checks alone cannot establish WCAG conformance.
 
-| Testing tool | Metric | Home Mobile | Home Desktop | Product Mobile | Product Desktop | Contact Mobile | Contact Desktop |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Lighthouse | Performance | 100 | 100 | 100 | 100 | 100 | 100 |
-| | Accessibility | 100 | 100 | 100 | 100 | 100 | 100 |
-| | Best Practices | 100 | 100 | 100 | 100 | 100 | 100 |
-| | SEO | 100 | 100 | 100 | 100 | 100 | 100 |
-| WAVE | AIM Score | 9.6 | 9.6 | 10 | 10 | 10 | 10 |
-| | Errors | 0 | 0 | 0 | 0 | 0 | 0 |
-| | Contrast Errors | 0 | 0 | 0 | 0 | 0 | 0 |
-| axe-core | Violations | 0 | 0 | 0 | 0 | 0 | 0 |
-| | Passed rules | 46 | 46 | 40 | 41 | 40 | 45 |
-| | Manual review | 1 | 1 | 2 | 2 | 0 | 0 |
-
+| Testing tool | Metric          | Home Mobile | Home Desktop | Product Mobile | Product Desktop | Contact Mobile | Contact Desktop |
+| ------------ | --------------- | ----------: | -----------: | -------------: | --------------: | -------------: | --------------: |
+| Lighthouse   | Performance     |         100 |          100 |            100 |             100 |            100 |             100 |
+|              | Accessibility   |         100 |          100 |            100 |             100 |            100 |             100 |
+|              | Best Practices  |         100 |          100 |            100 |             100 |            100 |             100 |
+|              | SEO             |         100 |          100 |            100 |             100 |            100 |             100 |
+| WAVE         | AIM Score       |         9.6 |          9.6 |             10 |              10 |             10 |              10 |
+|              | Errors          |           0 |            0 |              0 |               0 |              0 |               0 |
+|              | Contrast Errors |           0 |            0 |              0 |               0 |              0 |               0 |
+| axe-core     | Violations      |           0 |            0 |              0 |               0 |              0 |               0 |
+|              | Passed rules    |          46 |           46 |             40 |              41 |             40 |              45 |
+|              | Manual review   |           1 |            1 |              2 |               2 |              0 |               0 |

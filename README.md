@@ -21,7 +21,6 @@ Link to live site: [Flamingo Strip](https://flamingo-strip-js-frameworks.netlify
 
 Next.js App Router with TypeScript in strict mode. Zustand holds the cart only, next-themes switches between Strip and Office mode, and the contact form uses React Hook Form with Zod Mini. Toasts come from sonner.
 
-
 ## 🚀 Run locally
 
 Requires Node.js 22.12+ (22 LTS) or 24 LTS, and npm.
@@ -60,6 +59,7 @@ Everything the assignment brief asks for, and where to find it.
 - **Responsive and typed:** works on mobile, tablet and desktop. TypeScript runs in strict mode.
 
 ### 🔔 Bells & Whistles 🎵
+
 <sub>Extras that go beyond the brief</sub>
 
 - **Strip and Office mode:** two themes, and your choice is remembered.
@@ -78,6 +78,12 @@ Everything the assignment brief asks for, and where to find it.
 - [Style guide](https://www.figma.com/design/2YBbOIxb2jyVxT3TTXfjk4/Flamingo-Strip-%E2%80%93-Styleguide---prototyper?node-id=0-1&t=9akppXimfg4A5pne-1)
 - [Sitemap and user flow](https://www.figma.com/board/QwLitAgsE3jmRPD3t0uSw9/Flamingo-Strip-%E2%80%93-Sitemap---userflows?node-id=0-1&t=9akppXimfg4A5pne-1)
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/stiansame/js-frameworks-flamingo-strip?utm_source=readme&utm_medium=badge)
+
+## 📌 GitHub Project
+
+- [Project board](https://github.com/users/stiansame/projects/11)
+
 ## 📚 Documentation
 
 - [Sources](documentation/Sources.md)
@@ -85,3 +91,4 @@ Everything the assignment brief asks for, and where to find it.
 - [AI usage log](documentation/AI%20Usage%20Log.md)
 - [Notes on AI](documentation/Notes%20on%20AI.md)
 - [Test Results](documentation/Test%20results.md)
+
